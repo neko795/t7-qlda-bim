@@ -474,25 +474,20 @@
       flex-shrink: 0;
     }
 
-    /* ==================== BIM 4D LAYOUT & 3D VIEWPORT ==================== */
-    .bim-layout {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .bim-layout { grid-template-columns: 1fr; }
+    /* ==================== BIM 4D LAYOUT & 3D SHOWCASE VIEWPORT ==================== */
+    .bim-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .bim-stage {
-      background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 45%, #e2e8f0 100%);
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 42%, #dcfce7 100%);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       position: relative;
       overflow: hidden;
-      height: 490px;
+      height: 485px;
       user-select: none;
       touch-action: none;
       cursor: grab;
@@ -521,47 +516,72 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      flex-wrap: wrap;
       gap: 8px;
       pointer-events: none;
       z-index: 3;
     }
 
-    .bim-title-pill {
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(6px);
-      color: #f8fafc;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      font-size: 0.79rem;
-      line-height: 1.35;
+    .bim-mode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
       pointer-events: auto;
     }
 
-    .bim-title-pill strong {
-      display: block;
-      font-size: 0.85rem;
+    .bim-mode-btn {
+      background: transparent;
+      color: #334155;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bim-mode-btn.active {
+      background: #0f172a;
       color: #ffffff;
+    }
+
+    .bim-status-chip {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      pointer-events: auto;
     }
 
     .bim-cam-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 5px;
+      gap: 4px;
       pointer-events: auto;
     }
 
     .bim-cam-btn {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
       color: #1e293b;
       border: 1px solid rgba(148, 163, 184, 0.45);
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 7px;
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
     .bim-cam-btn:hover {
@@ -576,86 +596,176 @@
       color: #ffffff;
     }
 
-    .bim-overlay-bottom {
+    /* Thanh công cụ kính mờ nổi dưới đáy viewport 3D (giống giao diện mẫu) */
+    .bim-glass-ribbon {
       position: absolute;
       bottom: 10px;
       left: 12px;
       right: 12px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
+      flex-wrap: wrap;
       gap: 8px;
       pointer-events: none;
       z-index: 3;
     }
 
-    .bim-hint-pill {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(4px);
+    .bim-pill-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 11px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+      pointer-events: auto;
+      font-size: 0.78rem;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .bim-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .bim-chk input[type="checkbox"] {
+      accent-color: #dc2626;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .bim-inline-slider {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .bim-inline-slider input[type="range"] {
+      width: 92px;
+      accent-color: #dc2626;
+      cursor: pointer;
+    }
+
+    .bim-inline-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #475569;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    /* Thanh 4D Mini-Gantt đồng bộ đặt ngay dưới khung 3D */
+    .bim-gantt-dock {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bim-gantt-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bim-gantt-canvas-wrap {
+      padding: 8px 12px 10px;
+      overflow-x: auto;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .bim-gantt-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      height: 19px;
+      font-size: 0.74rem;
+      border-radius: 4px;
+      padding: 0 4px;
+    }
+
+    .bim-gantt-row:hover {
+      background: #f1f5f9;
+    }
+
+    .bim-gantt-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       color: #334155;
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.73rem;
       font-weight: 500;
     }
 
-    .bim-zoom-stack {
-      display: flex;
-      gap: 4px;
-      pointer-events: auto;
+    .bim-gantt-name.gang {
+      color: #991b1b;
+      font-weight: 700;
     }
 
-    .bim-controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      padding: 11px 14px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .bim-gantt-track {
+      position: relative;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, transparent, transparent calc(10% - 1px), #f1f5f9 calc(10% - 1px), #f1f5f9 10%);
+    }
+
+    .bim-gantt-fill {
+      position: absolute;
+      top: 5px;
+      height: 10px;
+      border-radius: 3px;
+      transition: opacity 0.15s;
+    }
+
+    .bim-gantt-fill.gang { background: #ef4444; }
+    .bim-gantt-fill.norm { background: #94a3b8; }
+    .bim-gantt-fill.upcoming { opacity: 0.35; }
+
+    .bim-gantt-playhead {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: #dc2626;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bim-gantt-status {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #64748b;
     }
 
     .bim-slider-wrap {
-      flex: 1 1 220px;
+      flex: 1 1 200px;
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bim-slider-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
+      align-items: center;
+      gap: 8px;
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: var(--primary);
+      accent-color: #dc2626;
       cursor: pointer;
-    }
-
-    .bim-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bim-progress-bar {
-      width: 100%;
-      height: 9px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
     }
 
     .bim-progress-fill {
@@ -1944,7 +2054,7 @@
     }
 
     // =========================================================================
-    // 7. MÔ PHỎNG BIM 4D 3D THỰC (WEBGL KHÔNG PHỤ THUỘC – XOAY 360°, ZOOM, PAN)
+    // 7. MÔ PHỎNG BIM 4D 3D THỰC (WEBGL – CẢNH QUAN, NHÀ XƯỞNG, MẶT CẮT X, GIỜ, GANTT 4D)
     // =========================================================================
     const bim3D = {
       gl: null,
@@ -1953,14 +2063,28 @@
       hudCtx: null,
       program: null,
       loc: null,
+      texProg: null,
+      texLoc: null,
+      signTex: null,
+      signBuf: null,
       buffers: null,
-      counts: { opaque: 0, trans: 0, lines: 0 },
+      counts: { envOpaque: 0, envLines: 0, bldOpaque: 0, bldTrans: 0, bldLines: 0, craneOpaque: 0, craneLines: 0 },
       rafId: null,
+      // Trạng thái hiển thị (giống giao diện mẫu trình chiếu)
+      viewMode: "realistic",   // 'realistic' (Thực tế) | '4d' (4D Tiến độ)
+      showShell: true,         // Tường bao & Mái
+      roofTransparent: true,   // Mái mở/bán trong suốt để nhìn thấy máy móc bên trong
+      showUnderground: true,   // Phần ngầm (móng & đà kiềng)
+      showLabels: false,       // Nhãn & cảm biến
+      craneMoving: true,       // Cầu trục chạy
+      clipX: 20,               // Mặt cắt X (20 = tắt; -18..19 = đang cắt)
+      sunHour: 10.5,           // Giờ chiếu sáng (6..18)
       autoRotate: false,
-      roofTransparent: true,
-      showLabels: false,
       showEdges: true,
-      cam: { yaw: 0.66, pitch: 0.44, dist: 54, tx: 0, ty: 3.4, tz: 0 },
+      cranePhase: 0,
+      craneCurrentX: 0,
+      // Góc nhìn mặc định giống ảnh mẫu (thấy hàng cây + sân trái, mặt tiền bảng hiệu + cửa cuốn phải, nhìn xuyên vào dàn kèo + cầu trục + máy)
+      cam: { yaw: 0.96, pitch: 0.56, dist: 50, tx: 1.5, ty: 3.0, tz: 2.0 },
       drag: { active: false, mode: "orbit", lx: 0, ly: 0, pinchDist: 0 },
       labels3D: [],
       pickBoxes: [],
@@ -1968,7 +2092,8 @@
       lastMVP: null,
       lastInvMVP: null,
       mounted: false,
-      lastTime: 0
+      lastTime: 0,
+      signVisible: false
     };
 
     function trangThaiHangMuc(cv, ngay) {
@@ -2099,9 +2224,9 @@
 
     // ---- Trình tạo khối hình học 3D đặc (đủ 6 mặt, pháp tuyến chuẩn, viền sắc nét) ----
     function taoMeshBuilder() {
-      const opaque = []; // [x,y,z, nx,ny,nz, r,g,b,a]
+      const opaque = [];
       const trans = [];
-      const lines = [];  // [x,y,z, 0,1,0, r,g,b,a]
+      const lines = [];
 
       function pushTri(arr, p0, p1, p2, n, col) {
         arr.push(
@@ -2131,14 +2256,13 @@
       }
 
       function addHexahedron(v, col, edgeCol = null) {
-        // v = [b0,b1,b2,b3, t0,t1,t2,t3] (4 đỉnh đáy theo vòng, 4 đỉnh trên tương ứng)
         const target = col[3] < 0.99 ? trans : opaque;
-        pushQuad(target, v[4], v[5], v[6], v[7], col); // Mặt trên
-        pushQuad(target, v[3], v[2], v[1], v[0], col); // Mặt dưới
-        pushQuad(target, v[0], v[1], v[5], v[4], col); // Mặt trước
-        pushQuad(target, v[1], v[2], v[6], v[5], col); // Mặt phải
-        pushQuad(target, v[2], v[3], v[7], v[6], col); // Mặt sau
-        pushQuad(target, v[3], v[0], v[4], v[7], col); // Mặt trái
+        pushQuad(target, v[4], v[5], v[6], v[7], col);
+        pushQuad(target, v[3], v[2], v[1], v[0], col);
+        pushQuad(target, v[0], v[1], v[5], v[4], col);
+        pushQuad(target, v[1], v[2], v[6], v[5], col);
+        pushQuad(target, v[2], v[3], v[7], v[6], col);
+        pushQuad(target, v[3], v[0], v[4], v[7], col);
 
         if (edgeCol) {
           const pairs = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
@@ -2146,7 +2270,7 @@
         }
       }
 
-      function addBox(cx, cy, cz, sx, sy, sz, col, edgeCol = [0.12, 0.17, 0.24, 0.34]) {
+      function addBox(cx, cy, cz, sx, sy, sz, col, edgeCol = [0.12, 0.17, 0.24, 0.26]) {
         const hx = sx / 2, hy = sy / 2, hz = sz / 2;
         const v = [
           [cx - hx, cy - hy, cz + hz],
@@ -2161,13 +2285,28 @@
         addHexahedron(v, col, edgeCol);
       }
 
-      function addBeam(p1, p2, w, h, col, edgeCol = [0.1, 0.15, 0.24, 0.32]) {
+      // Khối lăng trụ tam giác cho đầu hồi mái (x1..x2, z: -halfZ..+halfZ, y: yBase..yPeak)
+      function addGablePrism(x1, x2, yBase, yPeak, halfZ, col, edgeCol = null) {
+        const target = col[3] < 0.99 ? trans : opaque;
+        const a0 = [x1, yBase, -halfZ], a1 = [x1, yBase, halfZ], a2 = [x1, yPeak, 0];
+        const b0 = [x2, yBase, -halfZ], b1 = [x2, yBase, halfZ], b2 = [x2, yPeak, 0];
+        pushTri(target, a0, a1, a2, [-1, 0, 0], col);
+        pushTri(target, b1, b0, b2, [1, 0, 0], col);
+        pushQuad(target, a0, b0, b2, a2, col);
+        pushQuad(target, a1, a2, b2, b1, col);
+        pushQuad(target, a0, a1, b1, b0, col);
+        if (edgeCol) {
+          addLine(b0, b2, edgeCol); addLine(b1, b2, edgeCol);
+          addLine(a0, a2, edgeCol); addLine(a1, a2, edgeCol);
+        }
+      }
+
+      function addBeam(p1, p2, w, h, col, edgeCol = [0.1, 0.16, 0.26, 0.24]) {
         let dx = p2[0] - p1[0], dy = p2[1] - p1[1], dz = p2[2] - p1[2];
         const len = Math.hypot(dx, dy, dz);
         if (len < 1e-4) return;
         dx /= len; dy /= len; dz /= len;
 
-        // Chọn vector phụ không song song với hướng thanh
         let ref = Math.abs(dy) > 0.92 ? [1, 0, 0] : [0, 1, 0];
         let rx = dy * ref[2] - dz * ref[1];
         let ry = dz * ref[0] - dx * ref[2];
@@ -2194,7 +2333,6 @@
       }
 
       function addSlopedSlab(x1, x2, z1, z2, y1, y2, thick, col, edgeCol) {
-        // Mặt mái nghiêng theo trục Z từ (z1, y1) đến (z2, y2), độ dày vuông góc mặt mái
         const dz = z2 - z1, dy = y2 - y1;
         const len = Math.hypot(dz, dy) || 1;
         const ny = Math.abs(dz) / len;
@@ -2202,19 +2340,13 @@
         const dyT = ny * thick;
         const dzT = nz * thick;
         const v = [
-          [x1, y1, z1],
-          [x2, y1, z1],
-          [x2, y2, z2],
-          [x1, y2, z2],
-          [x1, y1 + dyT, z1 + dzT],
-          [x2, y1 + dyT, z1 + dzT],
-          [x2, y2 + dyT, z2 + dzT],
-          [x1, y2 + dyT, z2 + dzT]
+          [x1, y1, z1], [x2, y1, z1], [x2, y2, z2], [x1, y2, z2],
+          [x1, y1 + dyT, z1 + dzT], [x2, y1 + dyT, z1 + dzT], [x2, y2 + dyT, z2 + dzT], [x1, y2 + dyT, z2 + dzT]
         ];
         addHexahedron(v, col, edgeCol);
       }
 
-      function addCylinderY(cx, yBot, cz, height, r, segs, col, edgeCol = [0.1, 0.16, 0.24, 0.25]) {
+      function addCylinderY(cx, yBot, cz, height, r, segs, col, edgeCol = null) {
         const target = col[3] < 0.99 ? trans : opaque;
         const yTop = yBot + height;
         const ringB = [], ringT = [];
@@ -2231,10 +2363,7 @@
           pushQuad(target, ringB[i], ringB[j], ringT[j], ringT[i], col);
           pushTri(target, cTop, ringT[j], ringT[i], [0, 1, 0], col);
           pushTri(target, cBot, ringB[i], ringB[j], [0, -1, 0], col);
-          if (edgeCol) {
-            addLine(ringT[i], ringT[j], edgeCol);
-            addLine(ringB[i], ringB[j], edgeCol);
-          }
+          if (edgeCol) { addLine(ringT[i], ringT[j], edgeCol); addLine(ringB[i], ringB[j], edgeCol); }
         }
       }
 
@@ -2257,53 +2386,61 @@
         }
       }
 
-      return { opaque, trans, lines, addBox, addBeam, addSlopedSlab, addCylinderY, addCylinderX, addLine };
+      // Cây xanh 3D tán tròn nhiều tầng tự nhiên (giống cảnh quan mẫu)
+      function addTree(tx, tz, scale = 1.0) {
+        const trunkH = 2.8 * scale;
+        addCylinderY(tx, 0, tz, trunkH, 0.22 * scale, 8, [0.46, 0.30, 0.19, 1], null);
+        addCylinderY(tx, trunkH - 0.2 * scale, tz, 1.3 * scale, 1.85 * scale, 12, [0.34, 0.66, 0.37, 1], null);
+        addCylinderY(tx, trunkH + 0.8 * scale, tz, 1.4 * scale, 2.05 * scale, 12, [0.40, 0.74, 0.43, 1], null);
+        addCylinderY(tx, trunkH + 1.9 * scale, tz, 1.2 * scale, 1.55 * scale, 12, [0.47, 0.79, 0.49, 1], null);
+        addCylinderY(tx, trunkH + 2.8 * scale, tz, 0.8 * scale, 0.90 * scale, 12, [0.54, 0.84, 0.55, 1], null);
+      }
+
+      return { opaque, trans, lines, addBox, addGablePrism, addBeam, addSlopedSlab, addCylinderY, addCylinderX, addTree, addLine };
     }
 
-    // ---- Khởi tạo WebGL1 Shader Program ----
+    // ---- Tạo texture biển hiệu 3D "NHÀ XƯỞNG CƠ KHÍ" gắn trực tiếp lên mặt tiền ----
+    function taoTextureBienHieu(gl) {
+      const c = document.createElement("canvas");
+      c.width = 1024;
+      c.height = 256;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, 1024, 256);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(8, 8, 1008, 240);
+
+      // Thanh nhấn xanh dương trên cùng
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillRect(14, 14, 996, 14);
+
+      ctx.fillStyle = "#0f2c59";
+      ctx.font = "800 84px Inter, Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("NHÀ XƯỞNG CƠ KHÍ", 512, 114);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 32px Inter, Segoe UI, sans-serif";
+      ctx.fillText("DỰ ÁN ỨNG DỤNG AI LIÊN NGÀNH · KHOA XÂY DỰNG", 512, 192);
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return tex;
+    }
+
+    // ---- Khởi tạo WebGL1 Shader Program (hỗ trợ Mặt cắt X, Giờ chiếu sáng, Offset cầu trục, Biển hiệu 3D) ----
     function khoiTaoWebGL(canvas) {
       const gl = canvas.getContext("webgl", { antialias: true, alpha: true, preserveDrawingBuffer: true })
               || canvas.getContext("experimental-webgl", { antialias: true, alpha: true, preserveDrawingBuffer: true });
       if (!gl) return null;
-
-      const vsSrc = `
-        attribute vec3 aPos;
-        attribute vec3 aNormal;
-        attribute vec4 aColor;
-        uniform mat4 uMVP;
-        uniform float uUseLight;
-        varying vec3 vNormal;
-        varying vec4 vColor;
-        varying float vUseLight;
-        void main() {
-          gl_Position = uMVP * vec4(aPos, 1.0);
-          vNormal = aNormal;
-          vColor = aColor;
-          vUseLight = uUseLight;
-        }
-      `;
-
-      const fsSrc = `
-        precision mediump float;
-        varying vec3 vNormal;
-        varying vec4 vColor;
-        varying float vUseLight;
-        void main() {
-          if (vUseLight < 0.5) {
-            gl_FragColor = vColor;
-            return;
-          }
-          vec3 N = normalize(gl_FrontFacing ? vNormal : -vNormal);
-          vec3 keyLight = normalize(vec3(0.55, 0.85, 0.45));
-          vec3 fillLight = normalize(vec3(-0.62, 0.38, -0.52));
-          float diffKey = max(dot(N, keyLight), 0.0);
-          float diffFill = max(dot(N, fillLight), 0.0);
-          float hemi = N.y * 0.5 + 0.5;
-          float shade = mix(0.46, 0.64, hemi) + diffKey * 0.42 + diffFill * 0.16;
-          vec3 rgb = clamp(vColor.rgb * shade, 0.0, 1.0);
-          gl_FragColor = vec4(rgb, vColor.a);
-        }
-      `;
 
       function compile(type, src) {
         const s = gl.createShader(type);
@@ -2316,12 +2453,97 @@
         return s;
       }
 
-      const vs = compile(gl.VERTEX_SHADER, vsSrc);
-      const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+      const vsSrc = `
+        attribute vec3 aPos;
+        attribute vec3 aNormal;
+        attribute vec4 aColor;
+        uniform mat4 uMVP;
+        uniform vec3 uOffset;
+        varying vec3 vNormal;
+        varying vec4 vColor;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 wp = aPos + uOffset;
+          gl_Position = uMVP * vec4(wp, 1.0);
+          vNormal = aNormal;
+          vColor = aColor;
+          vWorldPos = wp;
+        }
+      `;
+
+      const fsSrc = `
+        precision mediump float;
+        uniform float uUseLight;
+        uniform float uClipX;
+        uniform vec3 uSunDir;
+        uniform float uAmb;
+        varying vec3 vNormal;
+        varying vec4 vColor;
+        varying vec3 vWorldPos;
+        void main() {
+          if (vWorldPos.x > uClipX) discard;
+          if (uUseLight < 0.5) {
+            gl_FragColor = vColor;
+            return;
+          }
+          vec3 N = normalize(gl_FrontFacing ? vNormal : -vNormal);
+          vec3 fillLight = normalize(vec3(-0.55, 0.42, -0.48));
+          float diffKey = max(dot(N, normalize(uSunDir)), 0.0);
+          float diffFill = max(dot(N, fillLight), 0.0);
+          float hemi = N.y * 0.5 + 0.5;
+          float shade = mix(0.45, 0.66, hemi) * uAmb + diffKey * 0.44 + diffFill * 0.14;
+          vec3 rgb = clamp(vColor.rgb * shade, 0.0, 1.0);
+          gl_FragColor = vec4(rgb, vColor.a);
+        }
+      `;
+
       const prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
       gl.linkProgram(prog);
+
+      // Shader cho biển hiệu mặt tiền 3D có texture chữ sắc nét
+      const texVs = `
+        attribute vec3 aPos;
+        attribute vec2 aUV;
+        uniform mat4 uMVP;
+        varying vec2 vUV;
+        varying vec3 vWorldPos;
+        void main() {
+          gl_Position = uMVP * vec4(aPos, 1.0);
+          vUV = aUV;
+          vWorldPos = aPos;
+        }
+      `;
+      const texFs = `
+        precision mediump float;
+        uniform sampler2D uTex;
+        uniform float uClipX;
+        varying vec2 vUV;
+        varying vec3 vWorldPos;
+        void main() {
+          if (vWorldPos.x > uClipX) discard;
+          gl_FragColor = texture2D(uTex, vUV);
+        }
+      `;
+      const texProg = gl.createProgram();
+      gl.attachShader(texProg, compile(gl.VERTEX_SHADER, texVs));
+      gl.attachShader(texProg, compile(gl.FRAGMENT_SHADER, texFs));
+      gl.linkProgram(texProg);
+
+      // Quad biển hiệu gắn trên mặt tiền x = +18.32, y = 5.4..7.25, z = -6.2..+6.2
+      const signX = 18.32;
+      const signVerts = new Float32Array([
+        signX, 5.45,  6.2,  0, 1,
+        signX, 5.45, -6.2,  1, 1,
+        signX, 7.25, -6.2,  1, 0,
+        signX, 5.45,  6.2,  0, 1,
+        signX, 7.25, -6.2,  1, 0,
+        signX, 7.25,  6.2,  0, 0
+      ]);
+      const signBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, signBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, signVerts, gl.STATIC_DRAW);
 
       return {
         gl,
@@ -2331,45 +2553,68 @@
           aNormal: gl.getAttribLocation(prog, "aNormal"),
           aColor: gl.getAttribLocation(prog, "aColor"),
           uMVP: gl.getUniformLocation(prog, "uMVP"),
-          uUseLight: gl.getUniformLocation(prog, "uUseLight")
+          uOffset: gl.getUniformLocation(prog, "uOffset"),
+          uUseLight: gl.getUniformLocation(prog, "uUseLight"),
+          uClipX: gl.getUniformLocation(prog, "uClipX"),
+          uSunDir: gl.getUniformLocation(prog, "uSunDir"),
+          uAmb: gl.getUniformLocation(prog, "uAmb")
         },
+        texProg,
+        texLoc: {
+          aPos: gl.getAttribLocation(texProg, "aPos"),
+          aUV: gl.getAttribLocation(texProg, "aUV"),
+          uMVP: gl.getUniformLocation(texProg, "uMVP"),
+          uTex: gl.getUniformLocation(texProg, "uTex"),
+          uClipX: gl.getUniformLocation(texProg, "uClipX")
+        },
+        signTex: taoTextureBienHieu(gl),
+        signBuf,
         buffers: {
-          opaque: gl.createBuffer(),
-          trans: gl.createBuffer(),
-          lines: gl.createBuffer()
+          envOpaque: gl.createBuffer(),
+          envLines: gl.createBuffer(),
+          bldOpaque: gl.createBuffer(),
+          bldTrans: gl.createBuffer(),
+          bldLines: gl.createBuffer(),
+          craneOpaque: gl.createBuffer(),
+          craneLines: gl.createBuffer()
         }
       };
     }
 
-    // ---- Xây dựng mô hình 3D nhà xưởng 24 × 36 m (H = 9 m) theo ngày tiến độ ----
+    // ---- Xây dựng mô hình 3D cảnh quan + nhà xưởng 24 × 36 m (H = 9 m) ----
     function chonMau3D(st, laGang, mauXong, alpha = 1) {
-      if (st.trangThai === "dang") {
-        return laGang ? [0.93, 0.28, 0.28, alpha] : [0.23, 0.52, 0.96, alpha];
+      if (bim3D.viewMode === "4d" && st.trangThai === "dang") {
+        return laGang ? [0.93, 0.25, 0.25, alpha] : [0.22, 0.51, 0.96, alpha];
       }
       return [mauXong[0], mauXong[1], mauXong[2], alpha];
     }
 
     function chonVien3D(st, laGang) {
       if (!bim3D.showEdges) return null;
-      if (st.trangThai === "dang") {
-        return laGang ? [0.65, 0.08, 0.08, 0.72] : [0.09, 0.25, 0.65, 0.72];
+      if (bim3D.viewMode === "4d" && st.trangThai === "dang") {
+        return laGang ? [0.65, 0.08, 0.08, 0.7] : [0.09, 0.25, 0.65, 0.7];
       }
-      return [0.11, 0.16, 0.24, 0.34];
+      return [0.14, 0.20, 0.30, 0.24];
     }
 
     function capNhatHinhHocBIM3D(kq, ngay) {
       if (!bim3D.gl || !kq || !kq.hopLe) return;
       const { mapCV } = kq;
+      const isReal = bim3D.viewMode === "realistic";
+      const ngayDung = isReal ? kq.T : ngay;
+
       const getS = code => {
         const cv = mapCV.get(code);
-        return { cv, st: trangThaiHangMuc(cv, ngay), gang: !!cv?.laGang };
+        return { cv, st: trangThaiHangMuc(cv, ngayDung), gang: !!cv?.laGang };
       };
 
       const A = getS("A"), B = getS("B"), C = getS("C"), D = getS("D"),
             E = getS("E"), F = getS("F"), G = getS("G"), H = getS("H"),
             I = getS("I"), J = getS("J"), L = getS("L"), K = getS("K");
 
-      const mb = taoMeshBuilder();
+      const env = taoMeshBuilder();   // Cảnh quan xung quanh (không bị cắt bởi Mặt cắt X)
+      const mb = taoMeshBuilder();    // Công trình nhà xưởng & thiết bị (cắt mượt bằng Mặt cắt X)
+      const craneMb = taoMeshBuilder(); // Cầu trục chạy độc lập 60 FPS
       const labels = [];
       const pickBoxes = [];
 
@@ -2382,39 +2627,66 @@
         });
       }
 
-      // Lưới mặt bằng tham chiếu chuẩn (luôn hiển thị mờ để định hướng 360°)
-      const gridCol = [0.55, 0.62, 0.72, 0.35];
-      for (let gx = -24; gx <= 24; gx += 6) mb.addLine([gx, 0.01, -18], [gx, 0.01, 18], gridCol);
-      for (let gz = -18; gz <= 18; gz += 6) mb.addLine([-24, 0.01, gz], [24, 0.01, gz], gridCol);
-
-      // 1) A — CHUẨN BỊ MẶT BẰNG, LÁN TRẠI
-      if (A.st.trangThai !== "chua") {
-        const colPad = chonMau3D(A.st, A.gang, [0.85, 0.88, 0.91], 1);
-        const colRoad = chonMau3D(A.st, A.gang, [0.76, 0.79, 0.83], 1);
-        const edgeA = chonVien3D(A.st, A.gang);
-        // Nền san lấp có chiều dày thật 0.45m
-        mb.addBox(0, -0.225, 0, 48, 0.45, 34, colPad, edgeA);
-        // Đường nội bộ trước xưởng
-        mb.addBox(0, 0.02, 14.5, 42, 0.05, 4.2, colRoad, null);
-        // Lán trại / văn phòng chỉ huy công trường (container 3D đầy đủ khối)
-        const colOff = chonMau3D(A.st, A.gang, [0.95, 0.96, 0.98], 1);
-        const colTrim = chonMau3D(A.st, A.gang, [0.16, 0.38, 0.72], 1);
-        mb.addBox(-20.8, 1.45, -8.5, 3.6, 2.9, 6.4, colOff, edgeA);
-        mb.addBox(-20.8, 3.0, -8.5, 3.9, 0.22, 6.7, colTrim, edgeA);
-        // Cửa & cửa sổ lán trại
-        mb.addBox(-18.96, 1.05, -7.2, 0.1, 2.1, 1.0, [0.22, 0.3, 0.42, 1], null);
-        mb.addBox(-18.96, 1.65, -9.8, 0.1, 1.0, 1.7, [0.55, 0.78, 0.95, 1], null);
-        labels.push({ pos: [-20.8, 3.8, -8.5], text: "Lán trại (A)", color: "#475569" });
-        addPick(-20.8, 1.6, -8.5, 4.0, 3.3, 6.8, "A", "Lán trại & Mặt bằng công trường", "San lấp 48×34 m · Văn phòng chỉ huy");
-      } else {
-        // Khi chưa bắt đầu A vẫn có nền đất mảnh
-        mb.addBox(0, -0.2, 0, 48, 0.4, 34, [0.9, 0.92, 0.94, 1], [0.65, 0.7, 0.76, 0.3]);
+      // ================== PHẦN A: CẢNH QUAN XUNG QUANH (CỎ SỌC XANH, CÂY, ĐƯỜNG, HÀNG RÀO) ==================
+      // Thảm cỏ xanh kẻ sọc rộng 116 × 96 m (tạo hiệu ứng bãi cỏ sân vườn như ảnh mẫu)
+      for (let gx = -56; gx <= 56; gx += 4) {
+        const even = Math.abs(Math.round(gx / 4)) % 2 === 0;
+        const cGrass = even ? [0.43, 0.75, 0.45, 1] : [0.38, 0.69, 0.40, 1];
+        env.addBox(gx, -0.34, 0, 4.02, 0.22, 96, cGrass, null);
       }
 
-      // 2) B — ĐÀO ĐẤT, THI CÔNG 14 MÓNG ĐƠN 1.5×1.5 m & ĐÀ KIỀNG
-      if (B.st.trangThai !== "chua") {
-        const colB = chonMau3D(B.st, B.gang, [0.62, 0.66, 0.71], 1);
-        const colPed = chonMau3D(B.st, B.gang, [0.54, 0.58, 0.64], 1);
+      // Sân bê tông nhà máy & đường nội bộ có vạch kẻ trắng (nằm bên trái +Z và trước mặt tiền +X)
+      const yardCol = [0.89, 0.91, 0.94, 1];
+      const roadCol = [0.78, 0.82, 0.86, 1];
+      env.addBox(2.0, -0.14, 3.0, 56, 0.24, 42, yardCol, [0.55, 0.60, 0.68, 0.25]);
+      // Đường nhựa nội bộ dọc theo hông trái (z = +18.2m) & đường vào cửa chính (x = +24.5m)
+      env.addBox(2.0, -0.01, 18.2, 54, 0.04, 6.2, roadCol, null);
+      env.addBox(24.5, -0.01, 3.0, 7.0, 0.04, 40, roadCol, null);
+      // Vạch kẻ đường trắng đứt nét
+      for (let rx = -21; rx <= 20; rx += 4.2) {
+        env.addBox(rx, 0.02, 18.2, 2.2, 0.015, 0.16, [0.98, 0.99, 1.0, 1], null);
+      }
+      for (let rz = -14; rz <= 16; rz += 4.2) {
+        env.addBox(24.5, 0.02, rz, 0.16, 0.015, 2.2, [0.98, 0.99, 1.0, 1], null);
+      }
+
+      // Hàng cây xanh 3D bao quanh bên trái (+Z) và phía sau (-X) giống ảnh mẫu
+      const treeCoords = [
+        [-22, 28, 1.15], [-14, 28, 1.0], [-6, 28, 1.1], [2, 28, 0.98], [10, 28, 1.12], [18, 28, 1.05], [26, 28, 1.0],
+        [-28, 22, 1.05], [-28, 13, 1.15], [-28, 4, 1.0], [-28, -5, 1.1], [-28, -14, 1.0],
+        [-20, -21, 1.0], [-10, -21, 1.12], [0, -21, 1.05], [10, -21, 1.0], [20, -21, 1.08]
+      ];
+      for (const [tx, tz, sc] of treeCoords) env.addTree(tx, tz, sc);
+
+      // Hàng rào bảo vệ quanh sân nhà máy (trụ + thanh ngang)
+      const fenceCol = [0.68, 0.72, 0.78, 1];
+      for (let fx = -24; fx <= 28; fx += 6.5) {
+        env.addBox(fx, 0.9, 23.8, 0.18, 1.8, 0.18, fenceCol, null);
+        env.addBox(fx, 0.9, -17.8, 0.18, 1.8, 0.18, fenceCol, null);
+      }
+      env.addBox(2, 1.5, 23.8, 54, 0.08, 0.08, fenceCol, null);
+      env.addBox(2, 0.7, 23.8, 54, 0.08, 0.08, fenceCol, null);
+      env.addBox(2, 1.5, -17.8, 54, 0.08, 0.08, fenceCol, null);
+
+      // 1) A — LÁN TRẠI & MẶT BẰNG CÔNG TRƯỜNG (góc sau-phải sân)
+      if (A.st.trangThai !== "chua") {
+        const colOff = chonMau3D(A.st, A.gang, [0.96, 0.97, 0.99], 1);
+        const colTrim = chonMau3D(A.st, A.gang, [0.16, 0.44, 0.78], 1);
+        const edgeA = chonVien3D(A.st, A.gang);
+        env.addBox(-22.2, 1.45, -12.0, 3.8, 2.9, 6.2, colOff, edgeA);
+        env.addBox(-22.2, 3.0, -12.0, 4.1, 0.24, 6.5, colTrim, edgeA);
+        env.addBox(-20.28, 1.05, -10.8, 0.08, 2.1, 1.0, [0.22, 0.30, 0.42, 1], null);
+        env.addBox(-20.28, 1.65, -13.2, 0.08, 1.0, 1.7, [0.55, 0.78, 0.95, 1], null);
+        labels.push({ pos: [-22.2, 3.8, -12.0], text: "Lán trại (A)", color: "#475569" });
+        addPick(-22.2, 1.6, -12.0, 4.2, 3.3, 6.6, "A", "Lán trại & Mặt bằng công trường", "San lấp mặt bằng · Văn phòng chỉ huy");
+      }
+
+      // ================== PHẦN B: KẾT CẤU & THIẾT BỊ NHÀ XƯỞNG (CHỊU MẶT CẮT X) ==================
+
+      // 2) B — 14 MÓNG ĐƠN 1.5×1.5 m & ĐÀ KIỀNG (Bật/tắt bằng checkbox "Phần ngầm")
+      if (B.st.trangThai !== "chua" && bim3D.showUnderground) {
+        const colB = chonMau3D(B.st, B.gang, [0.64, 0.68, 0.73], 1);
+        const colPed = chonMau3D(B.st, B.gang, [0.56, 0.60, 0.66], 1);
         const edgeB = chonVien3D(B.st, B.gang);
         const soMong = B.st.trangThai === "xong" ? 14 : Math.max(1, Math.ceil(B.st.f * 14));
         let idx = 0;
@@ -2423,26 +2695,22 @@
           for (const z of [-12, 12]) {
             idx++;
             if (idx > soMong) continue;
-            // Đế móng 1.7x1.7x0.45m + cổ móng 0.9x0.9x0.35m (2 bậc đặc 3D)
-            mb.addBox(x, 0.22, z, 1.75, 0.44, 1.75, colB, edgeB);
-            mb.addBox(x, 0.58, z, 0.92, 0.32, 0.92, colPed, edgeB);
-            addPick(x, 0.38, z, 1.85, 0.8, 1.85, "B", `Móng đơn #${idx} (1,5 × 1,5 m)`, "14 móng BTCT · KL 18,90 m³ (T5)");
+            mb.addBox(x, 0.16, z, 1.75, 0.42, 1.75, colB, edgeB);
+            mb.addBox(x, 0.50, z, 0.92, 0.30, 0.92, colPed, edgeB);
+            addPick(x, 0.32, z, 1.85, 0.75, 1.85, "B", `Móng đơn #${idx} (1,5 × 1,5 m)`, "14 móng BTCT · KL 18,90 m³ (T5)");
           }
-          // Đà kiềng liên kết dọc giữa các móng đã đổ
-          if (i > 0 && idx >= 4) {
+          if (i > 0 && (B.st.trangThai === "xong" || i * 2 <= soMong)) {
             const xMid = -18 + (i - 0.5) * 6;
-            if (B.st.trangThai === "xong" || i * 2 <= soMong) {
-              mb.addBox(xMid, 0.24, -12, 4.3, 0.36, 0.34, colPed, edgeB);
-              mb.addBox(xMid, 0.24, 12, 4.3, 0.36, 0.34, colPed, edgeB);
-            }
+            mb.addBox(xMid, 0.18, -12, 4.3, 0.34, 0.34, colPed, edgeB);
+            mb.addBox(xMid, 0.18,  12, 4.3, 0.34, 0.34, colPed, edgeB);
           }
         }
       }
 
-      // 3) C — THI CÔNG 14 CỘT BTCT 400×600 mm (H = 9 m) + VAI CỘT CẦU TRỤC
+      // 3) C — 14 CỘT BTCT 400×600 mm (H = 9 m) + VAI CỘT
       if (C.st.trangThai !== "chua") {
-        const colC = chonMau3D(C.st, C.gang, [0.71, 0.75, 0.80], 1);
-        const colCorbel = chonMau3D(C.st, C.gang, [0.58, 0.63, 0.69], 1);
+        const colC = chonMau3D(C.st, C.gang, [0.82, 0.85, 0.89], 1);
+        const colCorbel = chonMau3D(C.st, C.gang, [0.68, 0.72, 0.78], 1);
         const edgeC = chonVien3D(C.st, C.gang);
         const soCot = C.st.trangThai === "xong" ? 14 : Math.max(1, Math.ceil(C.st.f * 14));
         let idx = 0;
@@ -2452,140 +2720,134 @@
             idx++;
             if (idx > soCot) continue;
             const prog = C.st.trangThai === "xong" ? 1 : (idx < soCot ? 1 : Math.min(1, (C.st.f * 14) - (idx - 1) + 0.35));
-            const hCur = 8.4 * prog;
-            // Thân cột BTCT 400x600mm đặt trên cổ móng y=0.74 -> y=9.14
-            mb.addBox(x, 0.74 + hCur / 2, z, 0.46, hCur, 0.68, colC, edgeC);
-            // Vai cột (corbel) vươn vào trong tại cao trình y=6.55m để đỡ dầm cầu trục
+            const hCur = 8.6 * prog;
+            mb.addBox(x, 0.54 + hCur / 2, z, 0.46, hCur, 0.68, colC, edgeC);
             if (hCur >= 6.1) {
               const inward = z < 0 ? 0.56 : -0.56;
               mb.addBox(x, 6.55, z + inward, 0.44, 0.62, 0.62, colCorbel, edgeC);
             }
-            addPick(x, 0.74 + hCur / 2, z, 0.85, hCur, 1.15, "C", `Cột BTCT #${idx} (400×600, H=9m)`, "14 cột + vai cột · N = 258,5 kN · 30,24 m³ (T5)");
+            addPick(x, 0.54 + hCur / 2, z, 0.85, hCur, 1.15, "C", `Cột BTCT #${idx} (400×600, H=9m)`, "14 cột + vai cột · N = 258,5 kN · 30,24 m³ (T5)");
           }
         }
       }
 
-      // 4) D — LẮP DỰNG KẾT CẤU THÉP MÁI (7 KÈO + XÀ GỒ + GIẰNG) & DẦM CẦU TRỤC
+      // 4) D — KẾT CẤU THÉP MÁI (KÈO TRẮNG + XÀ GỒ XANH DƯƠNG GIỐNG ẢNH MẪU) & DẦM CẦU TRỤC
       if (D.st.trangThai !== "chua") {
-        const colSteel = chonMau3D(D.st, D.gang, [0.16, 0.34, 0.62], 1);
-        const colGirder = chonMau3D(D.st, D.gang, [0.12, 0.26, 0.52], 1);
-        const colRail = [0.22, 0.25, 0.30, 1];
+        const colRafter = chonMau3D(D.st, D.gang, [0.92, 0.95, 0.98], 1);
+        const colPurlin = chonMau3D(D.st, D.gang, [0.16, 0.46, 0.78], 1);
+        const colGirder = chonMau3D(D.st, D.gang, [0.14, 0.38, 0.68], 1);
+        const colRail = [0.22, 0.26, 0.32, 1];
         const edgeD = chonVien3D(D.st, D.gang);
         const soKhung = D.st.trangThai === "xong" ? 7 : Math.max(1, Math.ceil(D.st.f * 7));
 
         for (let i = 0; i < soKhung; i++) {
           const x = -18 + i * 6;
-          // 2 cánh trên kèo dốc (H=9.1m -> đỉnh mái 11.5m)
-          mb.addBeam([x, 9.1, -12.1], [x, 11.5, 0], 0.28, 0.38, colSteel, edgeD);
-          mb.addBeam([x, 9.1,  12.1], [x, 11.5, 0], 0.28, 0.38, colSteel, edgeD);
-          // Thanh giằng cánh dưới
-          mb.addBeam([x, 9.0, -12.0], [x, 9.0, 12.0], 0.22, 0.24, colSteel, edgeD);
-          // Thanh đứng đỉnh & các thanh bụng chéo dàn kèo
-          mb.addBeam([x, 9.0, 0], [x, 11.45, 0], 0.18, 0.18, colSteel, edgeD);
-          mb.addBeam([x, 9.0, -6], [x, 10.28, -6], 0.16, 0.16, colSteel, edgeD);
-          mb.addBeam([x, 9.0,  6], [x, 10.28,  6], 0.16, 0.16, colSteel, edgeD);
-          mb.addBeam([x, 9.0, -6], [x, 11.4, 0], 0.14, 0.14, colSteel, edgeD);
-          mb.addBeam([x, 9.0,  6], [x, 11.4, 0], 0.14, 0.14, colSteel, edgeD);
-          mb.addBeam([x, 9.0, -12], [x, 10.25, -6], 0.14, 0.14, colSteel, edgeD);
-          mb.addBeam([x, 9.0,  12], [x, 10.25,  6], 0.14, 0.14, colSteel, edgeD);
+          // 2 cánh trên kèo dốc (trắng sạch nổi bật)
+          mb.addBeam([x, 9.1, -12.1], [x, 11.5, 0], 0.30, 0.40, colRafter, edgeD);
+          mb.addBeam([x, 9.1,  12.1], [x, 11.5, 0], 0.30, 0.40, colRafter, edgeD);
+          mb.addBeam([x, 9.0, -12.0], [x, 9.0, 12.0], 0.22, 0.24, colRafter, edgeD);
+          mb.addBeam([x, 9.0, 0], [x, 11.45, 0], 0.18, 0.18, colRafter, edgeD);
+          mb.addBeam([x, 9.0, -6], [x, 10.28, -6], 0.16, 0.16, colRafter, edgeD);
+          mb.addBeam([x, 9.0,  6], [x, 10.28,  6], 0.16, 0.16, colRafter, edgeD);
+          mb.addBeam([x, 9.0, -6], [x, 11.4, 0], 0.14, 0.14, colRafter, edgeD);
+          mb.addBeam([x, 9.0,  6], [x, 11.4, 0], 0.14, 0.14, colRafter, edgeD);
+          mb.addBeam([x, 9.0, -12], [x, 10.25, -6], 0.14, 0.14, colRafter, edgeD);
+          mb.addBeam([x, 9.0,  12], [x, 10.25,  6], 0.14, 0.14, colRafter, edgeD);
 
-          // Dầm cầu trục, ray & xà gồ dọc nối sang khung trước đó
           if (i > 0) {
             const xPrev = -18 + (i - 1) * 6;
             const xMid = (xPrev + x) / 2;
-            // Dầm cầu trục chữ I đặt trên vai cột (z = ±11.35m, y = 7.22m)
             for (const zr of [-11.35, 11.35]) {
               mb.addBox(xMid, 7.22, zr, 6.0, 0.72, 0.42, colGirder, edgeD);
               mb.addBox(xMid, 7.64, zr, 6.0, 0.14, 0.14, colRail, null);
-              addPick(xMid, 7.3, zr, 6.0, 0.9, 0.7, "D", "Dầm cầu trục & Kết cấu thép mái", "7 khung kèo + 2 tuyến dầm · 36,72 tấn (T5+T2)");
+              addPick(xMid, 7.3, zr, 6.0, 0.9, 0.7, "D", "Dầm cầu trục & Kết cấu thép mái", "7 khung kèo + xà gồ + dầm cầu trục · 36,72 tấn (T5+T2)");
             }
-            // 7 tuyến xà gồ mái (đỉnh + 3 tuyến mỗi mái)
+            // 9 tuyến xà gồ mái xanh dương dọc xưởng (tạo nhịp lưới mái trắng-xanh giống ảnh mẫu)
             const purlins = [
-              [11.65, 0], [10.85, -4], [10.85, 4],
-              [10.05, -8], [10.05, 8], [9.26, -11.9], [9.26, 11.9]
+              [11.66, 0], [11.06, -3], [11.06, 3], [10.46, -6], [10.46, 6],
+              [9.86, -9], [9.86, 9], [9.26, -11.9], [9.26, 11.9]
             ];
             for (const [py, pz] of purlins) {
-              mb.addBeam([xPrev, py, pz], [x, py, pz], 0.14, 0.18, colSteel, null);
-            }
-            // Giằng chéo gió mái ở 2 nhịp biên
-            if (i === 1 || i === 6) {
-              mb.addBeam([xPrev, 9.25, -11.8], [x, 11.55, 0], 0.09, 0.09, colSteel, null);
-              mb.addBeam([x, 9.25, -11.8], [xPrev, 11.55, 0], 0.09, 0.09, colSteel, null);
-              mb.addBeam([xPrev, 9.25, 11.8], [x, 11.55, 0], 0.09, 0.09, colSteel, null);
-              mb.addBeam([x, 9.25, 11.8], [xPrev, 11.55, 0], 0.09, 0.09, colSteel, null);
+              mb.addBeam([xPrev, py, pz], [x, py, pz], 0.16, 0.20, colPurlin, null);
             }
           }
         }
       }
 
-      // 5) F — BÊ TÔNG NỀN NHÀ XƯỞNG (24 × 36 × 0.25 m) + LỐI ĐI AN TOÀN
+      // 5) F — BÊ TÔNG NỀN EPOXY XANH LÁ CÔNG NGHIỆP (GIỐNG ẢNH MẪU!)
       if (F.st.trangThai !== "chua") {
-        const colFloor = chonMau3D(F.st, F.gang, [0.80, 0.83, 0.87], 1);
-        const colAisle = chonMau3D(F.st, F.gang, [0.73, 0.77, 0.82], 1);
+        const colEpoxy = chonMau3D(F.st, F.gang, [0.36, 0.72, 0.56], 1);
+        const colAisle = chonMau3D(F.st, F.gang, [0.28, 0.62, 0.48], 1);
         const edgeF = chonVien3D(F.st, F.gang);
         const soNhipF = F.st.trangThai === "xong" ? 6 : Math.max(1, Math.ceil(F.st.f * 6));
         for (let i = 0; i < soNhipF; i++) {
           const xMid = -15 + i * 6;
-          mb.addBox(xMid, 0.13, 0, 5.96, 0.26, 23.6, colFloor, edgeF);
-          // Lối đi xe nâng ở trục giữa + vạch vàng an toàn
-          mb.addBox(xMid, 0.27, 0, 5.92, 0.02, 3.2, colAisle, null);
-          mb.addBox(xMid, 0.285, -1.65, 5.9, 0.02, 0.14, [0.95, 0.76, 0.12, 1], null);
-          mb.addBox(xMid, 0.285,  1.65, 5.9, 0.02, 0.14, [0.95, 0.76, 0.12, 1], null);
+          mb.addBox(xMid, 0.14, 0, 5.96, 0.26, 23.6, colEpoxy, edgeF);
+          // Lối đi chính ở giữa + vạch vàng an toàn công nghiệp
+          mb.addBox(xMid, 0.28, 0, 5.92, 0.02, 3.4, colAisle, null);
+          mb.addBox(xMid, 0.295, -1.75, 5.9, 0.02, 0.14, [0.97, 0.82, 0.18, 1], null);
+          mb.addBox(xMid, 0.295,  1.75, 5.9, 0.02, 0.14, [0.97, 0.82, 0.18, 1], null);
+          // Vùng đặt máy đánh dấu nền trắng nhạt
+          mb.addBox(xMid, 0.285, -6.4, 5.4, 0.015, 5.4, [0.85, 0.90, 0.92, 1], null);
+          mb.addBox(xMid, 0.285,  6.4, 5.4, 0.015, 5.4, [0.85, 0.90, 0.92, 1], null);
         }
-        addPick(0, 0.14, 0, soNhipF * 6, 0.3, 23.6, "F", "Bê tông nền nhà xưởng (24 × 36 m)", "Dày 20 cm · 864 m² · KL 172,80 m³ (T5)");
+        addPick(0, 0.14, 0, soNhipF * 6, 0.3, 23.6, "F", "Nền bê tông phủ Epoxy (24 × 36 m)", "Dày 20 cm · 864 m² · KL 172,80 m³ (T5)");
       }
 
-      // 6) H — CẦU TRỤC DẦM ĐÔI 10 TẤN (DẦM ĐÔI + XE CON + MÓC CẨU 3D)
+      // 6) H — CẦU TRỤC DẦM ĐÔI 10 TẤN (DỰNG VÀO BUFFER RIÊNG ĐỂ CHẠY MƯỢT 60 FPS!)
       if (H.st.trangThai !== "chua") {
-        const colCrane = chonMau3D(H.st, H.gang, [0.96, 0.68, 0.08], 1);
+        const colCrane = chonMau3D(H.st, H.gang, [0.98, 0.72, 0.10], 1);
         const colDark = [0.20, 0.24, 0.30, 1];
         const edgeH = chonVien3D(H.st, H.gang);
-        const craneX = H.st.trangThai === "xong"
-          ? Math.sin(ngay * 0.22 + (K.st.trangThai !== "chua" ? performance.now() * 0.001 : 0)) * 9.5
-          : -6 + H.st.f * 6;
-        const trolleyZ = H.st.trangThai === "xong" ? Math.cos(ngay * 0.3) * 5.2 : 0;
+        const trolleyZ = H.st.trangThai === "xong" ? 2.2 : 0;
 
-        // 2 dầm chính cầu trục song song (Lk = 22.5 m)
-        mb.addBox(craneX - 0.75, 8.12, 0, 0.48, 0.74, 22.7, colCrane, edgeH);
-        mb.addBox(craneX + 0.75, 8.12, 0, 0.48, 0.74, 22.7, colCrane, edgeH);
-        // 2 dầm biên + bánh xe chạy trên ray z = ±11.35m
+        // Vẽ tại x = 0 cục bộ, sau đó dịch chuyển theo bim3D.craneCurrentX bằng uOffset!
+        craneMb.addBox(-0.78, 8.12, 0, 0.50, 0.76, 22.7, colCrane, edgeH);
+        craneMb.addBox( 0.78, 8.12, 0, 0.50, 0.76, 22.7, colCrane, edgeH);
         for (const zr of [-11.35, 11.35]) {
-          mb.addBox(craneX, 7.88, zr, 2.55, 0.46, 0.52, colDark, edgeH);
+          craneMb.addBox(0, 7.88, zr, 2.6, 0.46, 0.54, colDark, edgeH);
         }
-        // Xe con palăng (trolley) đặt trên 2 dầm chính
-        mb.addBox(craneX, 8.62, trolleyZ, 1.95, 0.56, 1.75, colDark, edgeH);
-        mb.addCylinderX(craneX - 0.55, craneX + 0.55, 8.66, trolleyZ, 0.34, 12, [0.35, 0.42, 0.52, 1]);
-        // Dây cáp đôi & cụm móc cẩu 10 tấn
-        mb.addBeam([craneX - 0.25, 8.35, trolleyZ], [craneX - 0.25, 5.1, trolleyZ], 0.06, 0.06, colDark, null);
-        mb.addBeam([craneX + 0.25, 8.35, trolleyZ], [craneX + 0.25, 5.1, trolleyZ], 0.06, 0.06, colDark, null);
-        mb.addBox(craneX, 4.85, trolleyZ, 0.65, 0.55, 0.38, colCrane, edgeH);
-        mb.addBox(craneX, 4.35, trolleyZ, 0.16, 0.48, 0.24, colDark, null);
-        labels.push({ pos: [craneX, 9.4, trolleyZ], text: "Cầu trục 10T (H)", color: "#b45309" });
-        addPick(craneX, 8.2, 0, 2.6, 1.4, 23.0, "H", "Cầu trục dầm đôi 10 tấn", "Lk = 22,5 m · Dmax = 125,50 kN · ΣP = 23,6 kW (T2)");
-        addPick(craneX, 6.4, trolleyZ, 1.6, 4.4, 1.6, "H", "Palăng & Móc cẩu 10 tấn", "Động cơ nâng 18,5 kW · Tải nâng Q = 10 tấn (T2)");
+        craneMb.addBox(0, 8.64, trolleyZ, 2.0, 0.58, 1.8, colDark, edgeH);
+        craneMb.addCylinderX(-0.55, 0.55, 8.68, trolleyZ, 0.34, 12, [0.35, 0.42, 0.52, 1]);
+        craneMb.addBeam([-0.25, 8.35, trolleyZ], [-0.25, 5.1, trolleyZ], 0.06, 0.06, colDark, null);
+        craneMb.addBeam([ 0.25, 8.35, trolleyZ], [ 0.25, 5.1, trolleyZ], 0.06, 0.06, colDark, null);
+        craneMb.addBox(0, 4.85, trolleyZ, 0.68, 0.55, 0.40, colCrane, edgeH);
+        craneMb.addBox(0, 4.35, trolleyZ, 0.16, 0.48, 0.24, colDark, null);
+        labels.push({ pos: [bim3D.craneCurrentX, 9.4, trolleyZ], text: "Cầu trục 10T (H)", color: "#b45309", isCrane: true });
+        addPick(0, 8.2, 0, 2.8, 1.5, 23.0, "H", "Cầu trục dầm đôi 10 tấn", "Lk = 22,5 m · Dmax = 125,50 kN · ΣP = 23,6 kW (T2)");
       }
 
-      // 7) G — HỆ THỐNG ĐIỆN (TRẠM MBA 320 kVA, TỦ CB 400 A, MÁNG CÁP & 58 ĐÈN LED)
+      // 7) G — HỆ THỐNG ĐIỆN (TRỤ ĐIỆN + DÂY DẪN + TRẠM MBA 320 kVA BÊN TRÁI SÂN + ĐÈN LED)
       if (G.st.trangThai !== "chua") {
-        const colSub = chonMau3D(G.st, G.gang, [0.32, 0.45, 0.56], 1);
-        const colCab = chonMau3D(G.st, G.gang, [0.85, 0.88, 0.92], 1);
-        const colLamp = chonMau3D(G.st, G.gang, K.st.trangThai !== "chua" ? [1.0, 0.93, 0.38] : [0.98, 0.80, 0.15], 1);
+        const colSub = chonMau3D(G.st, G.gang, [0.28, 0.44, 0.56], 1);
+        const colCab = chonMau3D(G.st, G.gang, [0.88, 0.90, 0.94], 1);
+        const isDusk = bim3D.sunHour <= 7.2 || bim3D.sunHour >= 16.8 || K.st.trangThai !== "chua";
+        const colLamp = chonMau3D(G.st, G.gang, isDusk ? [1.0, 0.95, 0.42] : [0.98, 0.84, 0.20], 1);
         const edgeG = chonVien3D(G.st, G.gang);
 
-        // Bệ & Trạm Biến Áp 320 kVA ngoài trời + Tủ CB tổng 400 A
-        mb.addBox(-21.0, 0.2, 7.6, 4.2, 0.4, 5.2, [0.64, 0.68, 0.74, 1], edgeG);
-        mb.addBox(-21.2, 1.45, 6.4, 2.2, 2.1, 1.8, colSub, edgeG);
-        // Sứ cách điện trên đỉnh MBA
-        for (const dz of [-0.5, 0, 0.5]) {
-          mb.addCylinderY(-21.2, 2.5, 6.4 + dz, 0.55, 0.11, 8, [0.55, 0.32, 0.22, 1], null);
+        // Trụ điện bê tông & đường dây điện sát mép cỏ trái vào trạm MBA 320 kVA (giống ảnh mẫu!)
+        const poleCol = [0.76, 0.79, 0.84, 1];
+        for (const px of [-14, 0, 14]) {
+          env.addCylinderY(px, 0, 22.8, 9.8, 0.16, 8, poleCol, null);
+          env.addBox(px, 9.0, 22.8, 0.22, 0.18, 2.4, poleCol, null);
         }
-        // Tủ điện tổng CB 400 A
-        mb.addBox(-20.4, 1.35, 9.0, 1.1, 1.9, 1.8, colCab, edgeG);
-        mb.addBox(-19.83, 1.45, 9.0, 0.06, 0.45, 0.55, [0.86, 0.16, 0.16, 1], null);
-        labels.push({ pos: [-21.0, 3.6, 7.4], text: "MBA 320 kVA (G)", color: "#a16207" });
-        addPick(-21.0, 1.6, 7.6, 4.4, 3.2, 5.4, "G", "Trạm MBA 320 kVA & Tủ CB 400 A", "Ptt = 228,1 kW · Cáp 185 mm² · 58 đèn LED (T3)");
+        // Dây điện trên cao nối các trụ điện
+        for (const dz of [-0.9, 0, 0.9]) {
+          env.addLine([-14, 9.1, 22.8 + dz], [14, 9.1, 22.8 + dz], [0.18, 0.22, 0.28, 0.65]);
+        }
+        // Trạm biến áp MBA 320 kVA & Tủ CB 400 A cạnh đường nội bộ (x = +14, z = +15.2)
+        env.addBox(14.0, 0.2, 15.2, 3.4, 0.4, 3.0, [0.64, 0.68, 0.74, 1], edgeG);
+        env.addBox(13.6, 1.35, 15.0, 1.8, 1.9, 1.6, colSub, edgeG);
+        for (const dx of [-0.45, 0, 0.45]) {
+          env.addCylinderY(13.6 + dx, 2.3, 15.0, 0.5, 0.1, 8, [0.55, 0.32, 0.22, 1], null);
+        }
+        env.addBox(15.0, 1.25, 15.2, 0.9, 1.7, 1.5, colCab, edgeG);
+        // Dây nối từ trụ điện xuống MBA
+        env.addLine([14, 9.0, 21.9], [13.6, 2.8, 15.0], [0.18, 0.22, 0.28, 0.65]);
+        labels.push({ pos: [14.0, 3.3, 15.2], text: "MBA 320 kVA (G)", color: "#a16207" });
+        addPick(14.0, 1.5, 15.2, 3.8, 3.0, 3.4, "G", "Trạm MBA 320 kVA & Tủ CB 400 A", "Ptt = 228,1 kW · Cáp 185 mm² · 58 đèn LED (T3)");
 
-        // Máng cáp dọc xưởng & cụm đèn LED Highbay 150W treo dưới dàn kèo
+        // Máng cáp & đèn LED Highbay treo dưới dàn kèo
         const soDen = G.st.trangThai === "xong" ? 36 : Math.max(4, Math.ceil(G.st.f * 36));
         mb.addBox(0, 8.85, -6.5, 34, 0.12, 0.35, [0.55, 0.60, 0.68, 1], null);
         mb.addBox(0, 8.85,  6.5, 34, 0.12, 0.35, [0.55, 0.60, 0.68, 1], null);
@@ -2601,17 +2863,17 @@
         }
       }
 
-      // 8) I — LẮP ĐẶT 22 MÁY SẢN XUẤT (6 TIỆN + 4 PHAY + 4 MÀI + 6 HÀN + 2 NÉN KHÍ)
+      // 8) I — 22 MÁY SẢN XUẤT (6 TIỆN + 4 PHAY + 4 MÀI + 6 HÀN + 2 NÉN KHÍ)
       const machineCoords = [];
       for (let m = 0; m < 11; m++) {
         const mx = -15 + m * 3.0;
         const typeN = m < 6 ? "tien" : (m < 10 ? "phay" : "nen");
-        machineCoords.push({ id: m + 1, x: mx, z: -6.2, type: typeN });
+        machineCoords.push({ id: m + 1, x: mx, z: -6.4, type: typeN });
       }
       for (let m = 0; m < 11; m++) {
         const mx = -15 + m * 3.0;
         const typeS = m < 4 ? "mai" : (m < 10 ? "han" : "nen");
-        machineCoords.push({ id: m + 12, x: mx, z: 6.2, type: typeS });
+        machineCoords.push({ id: m + 12, x: mx, z: 6.4, type: typeS });
       }
 
       if (I.st.trangThai !== "chua") {
@@ -2619,33 +2881,28 @@
         const soMay = I.st.trangThai === "xong" ? 22 : Math.max(1, Math.ceil(I.st.f * 22));
         for (let k = 0; k < soMay; k++) {
           const m = machineCoords[k];
-          const baseY = 0.26;
+          const baseY = 0.28;
           if (m.type === "tien") {
-            // Máy tiện CNC: thân xanh dương + cụm trục chính + màn hình điều khiển
-            const col = chonMau3D(I.st, I.gang, [0.16, 0.42, 0.84], 1);
-            mb.addBox(m.x, baseY + 0.55, m.z, 2.2, 1.1, 1.45, col, edgeI);
-            mb.addBox(m.x - 0.45, baseY + 1.45, m.z - 0.1, 1.15, 0.85, 1.25, [0.88, 0.92, 0.96, 1], edgeI);
+            const col = chonMau3D(I.st, I.gang, [0.16, 0.46, 0.84], 1);
+            mb.addBox(m.x, baseY + 0.55, m.z, 2.2, 1.1, 1.5, col, edgeI);
+            mb.addBox(m.x - 0.45, baseY + 1.45, m.z - 0.1, 1.15, 0.85, 1.25, [0.92, 0.94, 0.97, 1], edgeI);
             mb.addBox(m.x + 0.72, baseY + 1.38, m.z + 0.45, 0.48, 0.65, 0.35, [0.15, 0.22, 0.32, 1], null);
           } else if (m.type === "phay") {
-            // Máy phay CNC đứng: buồng gia công cao + cửa kính + bảng CNC
-            const col = chonMau3D(I.st, I.gang, [0.10, 0.34, 0.68], 1);
+            const col = chonMau3D(I.st, I.gang, [0.92, 0.42, 0.32], 1);
             mb.addBox(m.x, baseY + 1.15, m.z, 2.2, 2.3, 1.95, col, edgeI);
-            mb.addBox(m.x, baseY + 1.3, m.z + 0.96, 1.1, 1.05, 0.08, [0.62, 0.84, 0.96, 1], null);
-            mb.addBox(m.x + 0.82, baseY + 1.45, m.z + 1.02, 0.45, 0.6, 0.16, [0.12, 0.18, 0.26, 1], null);
+            mb.addBox(m.x, baseY + 1.3, m.z + 0.96, 1.1, 1.05, 0.08, [0.70, 0.88, 0.98, 1], null);
+            mb.addBox(m.x + 0.82, baseY + 1.45, m.z + 1.02, 0.45, 0.6, 0.16, [0.14, 0.20, 0.28, 1], null);
           } else if (m.type === "mai") {
-            // Máy mài chính xác: bệ máy xanh ngọc + bầu đá mài
-            const col = chonMau3D(I.st, I.gang, [0.10, 0.56, 0.62], 1);
+            const col = chonMau3D(I.st, I.gang, [0.10, 0.58, 0.66], 1);
             mb.addBox(m.x, baseY + 0.55, m.z, 2.0, 1.1, 1.45, col, edgeI);
-            mb.addBox(m.x, baseY + 1.35, m.z - 0.2, 1.15, 0.68, 0.85, [0.85, 0.90, 0.94, 1], edgeI);
+            mb.addBox(m.x, baseY + 1.35, m.z - 0.2, 1.15, 0.68, 0.85, [0.90, 0.93, 0.96, 1], edgeI);
           } else if (m.type === "han") {
-            // Trạm hàn: bàn gá + nguồn hàn cam-xám + trụ tay hàn
-            const col = chonMau3D(I.st, I.gang, [0.88, 0.44, 0.12], 1);
-            mb.addBox(m.x, baseY + 0.45, m.z, 1.9, 0.9, 1.4, [0.36, 0.42, 0.49, 1], edgeI);
+            const col = chonMau3D(I.st, I.gang, [0.94, 0.48, 0.16], 1);
+            mb.addBox(m.x, baseY + 0.45, m.z, 1.9, 0.9, 1.4, [0.36, 0.42, 0.50, 1], edgeI);
             mb.addBox(m.x - 0.5, baseY + 1.25, m.z - 0.2, 0.85, 0.95, 0.85, col, edgeI);
             mb.addBox(m.x + 0.45, baseY + 1.15, m.z, 0.35, 0.85, 0.35, [0.22, 0.28, 0.36, 1], null);
           } else {
-            // Máy nén khí: bệ thép + bình tích áp hình trụ ngang 3D
-            const col = chonMau3D(I.st, I.gang, [0.18, 0.52, 0.38], 1);
+            const col = chonMau3D(I.st, I.gang, [0.18, 0.54, 0.40], 1);
             mb.addBox(m.x, baseY + 0.25, m.z, 2.2, 0.5, 1.35, [0.30, 0.36, 0.44, 1], edgeI);
             mb.addCylinderX(m.x - 0.95, m.x + 0.95, baseY + 1.05, m.z, 0.52, 14, col);
             mb.addBox(m.x, baseY + 1.72, m.z, 0.72, 0.45, 0.65, [0.20, 0.26, 0.34, 1], edgeI);
@@ -2657,29 +2914,29 @@
             : "";
           addPick(m.x, baseY + 1.15, m.z, 2.35, 2.4, 2.0, "I", `${maMay} · ${tenLoai}`, `Dây chuyền 22 máy (T1)${iotNote}`);
         }
-        labels.push({ pos: [0, 3.1, -6.2], text: `22 Máy CNC (${soMay}/22)`, color: "#1d4ed8" });
+        labels.push({ pos: [0, 3.2, -6.4], text: `22 Máy CNC (${soMay}/22)`, color: "#1d4ed8" });
       }
 
-      // 9) J — HỆ THỐNG GIÁM SÁT IoT (3 GATEWAY + 44 CẢM BIẾN TRÊN 22 MÁY)
+      // 9) J — HỆ THỐNG GIÁM SÁT IoT (3 GATEWAY + 44 CẢM BIẾN)
       if (J.st.trangThai !== "chua") {
         const colGw = chonMau3D(J.st, J.gang, [0.06, 0.65, 0.45], 1);
         const edgeJ = chonVien3D(J.st, J.gang);
-        // 3 tủ Gateway gắn cột tại x = -12, 0, +12
         for (const gx of [-12, 0, 12]) {
           mb.addBox(gx, 3.6, -11.52, 0.58, 0.82, 0.34, colGw, edgeJ);
           mb.addCylinderY(gx + 0.16, 4.0, -11.52, 0.68, 0.04, 8, [0.15, 0.2, 0.28, 1], null);
           addPick(gx, 3.8, -11.5, 0.9, 1.5, 0.8, "J", "Tủ Gateway IoT giám sát", "3 Gateway · 44 cảm biến nhiệt & rung (T4)");
         }
-        // Các nút cảm biến nhiệt & rung trên 22 máy (M04 vàng cảnh báo, M13 đỏ nguy hiểm khớp T4!)
-        const soCamBienMay = J.st.trangThai === "xong" ? 22 : Math.max(1, Math.ceil(J.st.f * 22));
-        for (let k = 0; k < soCamBienMay; k++) {
-          const m = machineCoords[k];
-          let sCol = chonMau3D(J.st, J.gang, [0.08, 0.76, 0.48], 1);
-          if (J.st.trangThai === "xong") {
-            if (m.id === 4) sCol = [0.96, 0.68, 0.08, 1];       // M04 Cảnh báo
-            else if (m.id === 13) sCol = [0.92, 0.15, 0.15, 1]; // M13 Nguy hiểm
+        if (bim3D.showLabels || J.st.trangThai === "dang") {
+          const soCB = J.st.trangThai === "xong" ? 22 : Math.max(1, Math.ceil(J.st.f * 22));
+          for (let k = 0; k < soCB; k++) {
+            const m = machineCoords[k];
+            let sCol = chonMau3D(J.st, J.gang, [0.08, 0.78, 0.48], 1);
+            if (J.st.trangThai === "xong") {
+              if (m.id === 4) sCol = [0.96, 0.68, 0.08, 1];
+              else if (m.id === 13) sCol = [0.94, 0.15, 0.15, 1];
+            }
+            mb.addBox(m.x, 2.85, m.z, 0.38, 0.38, 0.38, sCol, null);
           }
-          mb.addBox(m.x, 2.75, m.z, 0.34, 0.34, 0.34, sCol, null);
         }
       }
 
@@ -2687,14 +2944,11 @@
       if (L.st.trangThai !== "chua") {
         const colPipe = chonMau3D(L.st, L.gang, [0.06, 0.62, 0.74], 1);
         const colTank = chonMau3D(L.st, L.gang, [0.08, 0.54, 0.66], 1);
-        const colWall = chonMau3D(L.st, L.gang, [0.76, 0.82, 0.86], 1);
+        const colWall = chonMau3D(L.st, L.gang, [0.80, 0.85, 0.89], 1);
         const edgeL = chonVien3D(L.st, L.gang);
 
-        // 2 tuyến máng xối dài 36m dọc 2 bên mái (72 m)
         mb.addBox(0, 8.98, -12.35, 36.4, 0.24, 0.32, colPipe, edgeL);
         mb.addBox(0, 8.98,  12.35, 36.4, 0.24, 0.32, colPipe, edgeL);
-
-        // 6 ống đứng D110 hình trụ 3D đặc (3 ống mỗi bên mái tại x = -12, 0, +12)
         for (const px of [-12, 0, 12]) {
           for (const pz of [-12.42, 12.42]) {
             mb.addCylinderY(px, 0.0, pz, 8.95, 0.13, 10, colPipe, null);
@@ -2702,42 +2956,69 @@
           }
         }
 
-        // Trạm XLNT hợp khối 8 m³/ngày + Bể điều hòa 2.5 m³ bên hông phải xưởng (đủ mọi mặt 3D!)
-        mb.addBox(21.2, 0.18, 7.0, 5.2, 0.36, 7.8, [0.64, 0.69, 0.75, 1], edgeL);
-        mb.addBox(21.2, 1.45, 5.2, 3.8, 2.2, 3.2, colTank, edgeL);
-        mb.addBox(21.2, 2.62, 5.2, 4.0, 0.18, 3.4, colWall, edgeL);
-        // Bể điều hòa trụ đứng 3D
-        mb.addCylinderY(21.2, 0.36, 9.1, 2.25, 1.25, 16, colPipe, edgeL);
-        // Đường ống liên kết giữa 2 bể
-        mb.addBeam([21.2, 2.0, 6.8], [21.2, 2.0, 8.0], 0.18, 0.18, [0.25, 0.34, 0.42, 1], null);
-        labels.push({ pos: [21.2, 3.5, 7.0], text: "Trạm XLNT (L)", color: "#0e7490" });
-        addPick(21.2, 1.5, 7.0, 5.4, 3.0, 8.0, "L", "Trạm XLNT 8 m³/ngày & Thoát nước", "Bể điều hòa 2,5 m³ · 6 ống đứng D110 · 72 m máng xối (T8)");
+        // Trạm XLNT 8 m³/ngày ở hông phải (-Z)
+        env.addBox(8.0, 0.18, -15.4, 7.6, 0.36, 4.4, [0.68, 0.73, 0.78, 1], edgeL);
+        env.addBox(6.2, 1.4, -15.4, 3.6, 2.1, 3.0, colTank, edgeL);
+        env.addBox(6.2, 2.52, -15.4, 3.8, 0.16, 3.2, colWall, edgeL);
+        env.addCylinderY(10.0, 0.36, -15.4, 2.2, 1.2, 16, colPipe, edgeL);
+        env.addBeam([8.0, 1.9, -15.4], [8.9, 1.9, -15.4], 0.18, 0.18, [0.25, 0.34, 0.42, 1], null);
+        labels.push({ pos: [8.0, 3.4, -15.4], text: "Trạm XLNT 8 m³/ng (L)", color: "#0e7490" });
+        addPick(8.0, 1.5, -15.4, 7.8, 2.9, 4.6, "L", "Trạm XLNT 8 m³/ngày & Thoát nước", "Bể điều hòa 2,5 m³ · 6 ống đứng D110 · 72 m máng xối (T8)");
       }
 
-      // 11) E — LỢP MÁI TÔN (933.12 m² · 12 TẤM MÁI NGHIÊNG CÓ CHIỀU DÀY 3D)
-      if (E.st.trangThai !== "chua") {
-        const roofAlpha = bim3D.roofTransparent
-          ? (E.st.trangThai === "dang" ? 0.52 : 0.34)
-          : 1.0;
-        const colRoof = chonMau3D(E.st, E.gang, [0.22, 0.58, 0.86], roofAlpha);
-        const colRidge = chonMau3D(E.st, E.gang, [0.14, 0.42, 0.70], Math.min(1, roofAlpha + 0.35));
-        const edgeE = bim3D.showEdges
-          ? (E.st.trangThai === "dang"
-              ? (E.gang ? [0.75, 0.12, 0.12, 0.8] : [0.12, 0.34, 0.78, 0.8])
-              : [0.08, 0.32, 0.54, bim3D.roofTransparent ? 0.45 : 0.55])
-          : null;
-        const soNhipMai = E.st.trangThai === "xong" ? 6 : Math.max(1, Math.ceil(E.st.f * 6));
+      // 11) E — VỎ BAO KIẾN TRÚC NHÀ XƯỞNG (TƯỜNG TRẮNG, DIỀM XANH DƯƠNG, CỬA CUỐN, BIỂN HIỆU, MÁI TÔN)
+      bim3D.signVisible = false;
+      if (E.st.trangThai !== "chua" && bim3D.showShell) {
+        const wallWhite = chonMau3D(E.st, E.gang, [0.95, 0.96, 0.98], 1);
+        const fasciaBlue = chonMau3D(E.st, E.gang, [0.16, 0.50, 0.78], 1);
+        const edgeShell = chonVien3D(E.st, E.gang);
 
+        // Mặt tiền chính (+X = +18.0 m): tường trắng 2 bên + tường trên cửa + cửa cuốn công nghiệp + diềm xanh dương + đầu hồi!
+        // Trái cửa cuốn (z: +3.8 .. +12.1) & Phải cửa cuốn (z: -12.1 .. -3.8)
+        mb.addBox(18.05, 3.6,  7.95, 0.34, 6.9, 8.3, wallWhite, edgeShell);
+        mb.addBox(18.05, 3.6, -7.95, 0.34, 6.9, 8.3, wallWhite, edgeShell);
+        // Phần tường trắng phía trên cửa cuốn (y: 4.8..7.05)
+        mb.addBox(18.05, 6.1, 0, 0.34, 2.1, 7.6, wallWhite, edgeShell);
+        // Cửa cuốn công nghiệp 7.6×4.8m + dải màu an toàn trên đầu cửa (xanh-xám-cam giống ảnh mẫu!)
+        mb.addBox(18.02, 2.5, 0, 0.14, 4.7, 7.5, [0.78, 0.82, 0.86, 1], [0.35, 0.42, 0.50, 0.5]);
+        mb.addBox(18.14, 4.85,  2.3, 0.12, 0.42, 2.6, [0.22, 0.68, 0.45, 1], null);
+        mb.addBox(18.14, 4.85,  0.0, 0.12, 0.42, 2.1, [0.52, 0.58, 0.66, 1], null);
+        mb.addBox(18.14, 4.85, -2.3, 0.12, 0.42, 2.6, [0.90, 0.38, 0.28, 1], null);
+        // Dải chân tường đỏ sọc chéo trang trí góc phải mặt tiền
+        mb.addBox(18.23, 0.85, -8.8, 0.06, 0.75, 4.2, [0.88, 0.36, 0.36, 1], null);
+
+        // Băng diềm tôn xanh dương chạy ngang mặt tiền (y: 7.05..9.15) + tam giác đầu hồi xanh dương
+        mb.addBox(18.08, 8.12, 0, 0.36, 2.1, 24.4, fasciaBlue, edgeShell);
+        mb.addGablePrism(17.92, 18.24, 9.15, 11.55, 12.2, fasciaBlue, edgeShell);
+        bim3D.signVisible = true;
+
+        // Tường hồi phía sau (-X = -18.0 m)
+        mb.addBox(-18.05, 3.6, 0, 0.34, 6.9, 24.2, wallWhite, edgeShell);
+        mb.addBox(-18.08, 8.12, 0, 0.36, 2.1, 24.4, fasciaBlue, edgeShell);
+        mb.addGablePrism(-18.24, -17.92, 9.15, 11.55, 12.2, fasciaBlue, edgeShell);
+
+        // Tường hông trái & phải (z = ±12.1m): tường chân trắng + băng kính lấy sáng + diềm mái xanh dương
+        for (const zs of [-12.1, 12.1]) {
+          mb.addBox(0, 1.3, zs, 36.2, 2.3, 0.28, wallWhite, edgeShell);
+          mb.addBox(0, 8.2, zs, 36.2, 1.75, 0.30, fasciaBlue, edgeShell);
+          // Băng cửa kính lấy sáng bán trong suốt chạy dọc xưởng
+          mb.addBox(0, 4.9, zs, 35.6, 4.8, 0.08, [0.76, 0.89, 0.98, 0.24], null);
+        }
+
+        // 12 tấm mái tôn nghiêng (trong suốt thật mịn để thấy rõ nền epoxy xanh & 22 máy CNC bên trong giống ảnh mẫu!)
+        const roofAlpha = bim3D.roofTransparent ? (E.st.trangThai === "dang" ? 0.36 : 0.09) : 1.0;
+        const colRoof = chonMau3D(E.st, E.gang, [0.42, 0.74, 0.94], roofAlpha);
+        const colRidge = chonMau3D(E.st, E.gang, [0.16, 0.48, 0.78], Math.min(1, roofAlpha + 0.72));
+        const edgeE = bim3D.showEdges ? [0.14, 0.44, 0.72, bim3D.roofTransparent ? 0.28 : 0.55] : null;
+        const soNhipMai = E.st.trangThai === "xong" ? 6 : Math.max(1, Math.ceil(E.st.f * 6));
         for (let i = 0; i < soNhipMai; i++) {
           const x1 = -18.2 + i * 6 + (i === 0 ? 0 : 0.2);
           const x2 = -18 + (i + 1) * 6 + (i === 5 ? 0.2 : 0);
-          // 2 mái tôn nghiêng có độ dày thực 0.16m
-          mb.addSlopedSlab(x1, x2, -12.35, 0, 9.28, 11.72, 0.16, colRoof, edgeE);
-          mb.addSlopedSlab(x1, x2, 0, 12.35, 11.72, 9.28, 0.16, colRoof, edgeE);
-          // Úp nóc mái
-          mb.addBox((x1 + x2) / 2, 11.88, 0, x2 - x1, 0.18, 0.55, colRidge, null);
+          mb.addSlopedSlab(x1, x2, -12.35, 0, 9.28, 11.72, 0.14, colRoof, edgeE);
+          mb.addSlopedSlab(x1, x2, 0, 12.35, 11.72, 9.28, 0.14, colRoof, edgeE);
+          mb.addBox((x1 + x2) / 2, 11.86, 0, x2 - x1, 0.16, 0.52, colRidge, null);
         }
-        addPick(-18 + soNhipMai * 3, 10.6, 0, soNhipMai * 6, 2.6, 24.7, "E", "Mái tôn 2 dốc (933,12 m²)", "Dốc mái 20% · 6 bước cột × 6 m (T5)", true);
+        addPick(-18 + soNhipMai * 3, 10.6, 0, soNhipMai * 6, 2.6, 24.7, "E", "Vỏ bao & Mái tôn nhà xưởng (933,12 m²)", "Tường bao, cửa cuốn công nghiệp & mái 2 dốc 20% (T5)", true);
       }
 
       bim3D.labels3D = labels;
@@ -2748,17 +3029,47 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW);
       };
-      upload(bim3D.buffers.opaque, mb.opaque);
-      upload(bim3D.buffers.trans, mb.trans);
-      upload(bim3D.buffers.lines, mb.lines);
+      upload(bim3D.buffers.envOpaque, env.opaque);
+      upload(bim3D.buffers.envLines, env.lines);
+      upload(bim3D.buffers.bldOpaque, mb.opaque);
+      upload(bim3D.buffers.bldTrans, mb.trans);
+      upload(bim3D.buffers.bldLines, mb.lines);
+      upload(bim3D.buffers.craneOpaque, craneMb.opaque);
+      upload(bim3D.buffers.craneLines, craneMb.lines);
       bim3D.counts = {
-        opaque: mb.opaque.length / 10,
-        trans: mb.trans.length / 10,
-        lines: mb.lines.length / 10
+        envOpaque: env.opaque.length / 10,
+        envLines: env.lines.length / 10,
+        bldOpaque: mb.opaque.length / 10,
+        bldTrans: mb.trans.length / 10,
+        bldLines: mb.lines.length / 10,
+        craneOpaque: craneMb.opaque.length / 10,
+        craneLines: craneMb.lines.length / 10
       };
     }
 
-    // ---- Render khung hình WebGL 3D + lớp nhãn HUD 2D ----
+    // ---- Tính hướng mặt trời & màu bầu trời theo thanh trượt "Giờ" (6h..18h) ----
+    function tinhAnhSangTheoGio(hour) {
+      const t = (hour - 6) / 12; // 0 (6h) -> 0.5 (12h) -> 1 (18h)
+      const ang = t * Math.PI;
+      const sunX = Math.cos(ang) * 0.9;
+      const sunY = Math.max(0.18, Math.sin(ang) * 0.95);
+      const sunZ = 0.45;
+      const amb = 0.72 + Math.sin(ang) * 0.34;
+
+      const stage = document.getElementById("bimStage");
+      if (stage) {
+        if (hour < 7.5) {
+          stage.style.background = "linear-gradient(180deg, #fed7aa 0%, #fef3c7 45%, #dcfce7 100%)";
+        } else if (hour > 16.5) {
+          stage.style.background = "linear-gradient(180deg, #94a3b8 0%, #fed7aa 48%, #bbf7d0 100%)";
+        } else {
+          stage.style.background = "linear-gradient(180deg, #bae6fd 0%, #eff6ff 46%, #dcfce7 100%)";
+        }
+      }
+      return { sunDir: [sunX, sunY, sunZ], amb };
+    }
+
+    // ---- Render khung hình WebGL 3D + Biển hiệu mặt tiền + HUD 2D ----
     function renderKhungHinhBIM3D(ts = 0) {
       if (!bim3D.mounted || cheDoSoDo !== "bim" || !bim3D.gl) return;
 
@@ -2766,7 +3077,11 @@
       bim3D.lastTime = ts;
 
       if (bim3D.autoRotate && !bim3D.drag.active) {
-        bim3D.cam.yaw += dt * 0.42;
+        bim3D.cam.yaw += dt * 0.38;
+      }
+      if (bim3D.craneMoving && bim3D.counts.craneOpaque > 0) {
+        bim3D.cranePhase += dt * 0.55;
+        bim3D.craneCurrentX = Math.sin(bim3D.cranePhase) * 11.5;
       }
 
       const canvas = bim3D.canvas;
@@ -2794,18 +3109,26 @@
         ty + dist * Math.sin(pitch),
         tz + dist * Math.cos(pitch) * Math.cos(yaw)
       ];
-      const proj = mat4Perspective(42 * Math.PI / 180, pw / ph, 0.5, 260);
+      const proj = mat4Perspective(40 * Math.PI / 180, pw / ph, 0.5, 320);
       const view = mat4LookAt(eye, [tx, ty, tz], [0, 1, 0]);
       const mvp = mat4Mul(proj, view);
       bim3D.lastMVP = mvp;
       bim3D.lastInvMVP = mat4Invert(mvp);
 
+      const light = tinhAnhSangTheoGio(bim3D.sunHour);
+      const clipVal = bim3D.clipX >= 19.5 ? 999.0 : bim3D.clipX;
+
       gl.useProgram(bim3D.program);
       gl.uniformMatrix4fv(bim3D.loc.uMVP, false, mvp);
+      gl.uniform3fv(bim3D.loc.uSunDir, light.sunDir);
+      gl.uniform1f(bim3D.loc.uAmb, light.amb);
 
       const stride = 10 * 4;
-      const drawBuf = (buf, mode, count, useLight) => {
+      const drawBuf = (buf, mode, count, useLight, clipXVal, offX = 0) => {
         if (!count) return;
+        gl.uniform1f(bim3D.loc.uClipX, clipXVal);
+        gl.uniform3f(bim3D.loc.uOffset, offX, 0, 0);
+        gl.uniform1f(bim3D.loc.uUseLight, useLight ? 1.0 : 0.0);
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.enableVertexAttribArray(bim3D.loc.aPos);
         gl.vertexAttribPointer(bim3D.loc.aPos, 3, gl.FLOAT, false, stride, 0);
@@ -2813,101 +3136,115 @@
         gl.vertexAttribPointer(bim3D.loc.aNormal, 3, gl.FLOAT, false, stride, 12);
         gl.enableVertexAttribArray(bim3D.loc.aColor);
         gl.vertexAttribPointer(bim3D.loc.aColor, 4, gl.FLOAT, false, stride, 24);
-        gl.uniform1f(bim3D.loc.uUseLight, useLight ? 1.0 : 0.0);
         gl.drawArrays(mode, 0, count);
       };
 
-      // Pass 1: Khối đặc 3D (Depth Test ON + Polygon Offset để viền nét mịn)
+      // Pass 1: Cảnh quan (không cắt) + Công trình đặc (chịu Mặt cắt X) + Cầu trục chạy
       gl.enable(gl.DEPTH_TEST);
       gl.depthMask(true);
       gl.disable(gl.BLEND);
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(1.0, 1.0);
-      drawBuf(bim3D.buffers.opaque, gl.TRIANGLES, bim3D.counts.opaque, true);
+      drawBuf(bim3D.buffers.envOpaque, gl.TRIANGLES, bim3D.counts.envOpaque, true, 999.0, 0);
+      drawBuf(bim3D.buffers.bldOpaque, gl.TRIANGLES, bim3D.counts.bldOpaque, true, clipVal, 0);
+      drawBuf(bim3D.buffers.craneOpaque, gl.TRIANGLES, bim3D.counts.craneOpaque, true, clipVal, bim3D.craneCurrentX);
       gl.disable(gl.POLYGON_OFFSET_FILL);
 
-      // Pass 2: Viền kiến trúc sắc nét (SketchUp / Revit Shaded-with-Edges)
+      // Pass 2: Biển hiệu 3D "NHÀ XƯỞNG CƠ KHÍ" gắn trực tiếp lên mặt tiền
+      if (bim3D.signVisible && bim3D.texProg) {
+        gl.useProgram(bim3D.texProg);
+        gl.uniformMatrix4fv(bim3D.texLoc.uMVP, false, mvp);
+        gl.uniform1f(bim3D.texLoc.uClipX, clipVal);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, bim3D.signTex);
+        gl.uniform1i(bim3D.texLoc.uTex, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bim3D.signBuf);
+        gl.enableVertexAttribArray(bim3D.texLoc.aPos);
+        gl.vertexAttribPointer(bim3D.texLoc.aPos, 3, gl.FLOAT, false, 20, 0);
+        gl.enableVertexAttribArray(bim3D.texLoc.aUV);
+        gl.vertexAttribPointer(bim3D.texLoc.aUV, 2, gl.FLOAT, false, 20, 12);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.useProgram(bim3D.program);
+      }
+
+      // Pass 3: Đường nét kiến trúc & dây điện
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-      drawBuf(bim3D.buffers.lines, gl.LINES, bim3D.counts.lines, false);
+      drawBuf(bim3D.buffers.envLines, gl.LINES, bim3D.counts.envLines, false, 999.0, 0);
+      drawBuf(bim3D.buffers.bldLines, gl.LINES, bim3D.counts.bldLines, false, clipVal, 0);
+      drawBuf(bim3D.buffers.craneLines, gl.LINES, bim3D.counts.craneLines, false, clipVal, bim3D.craneCurrentX);
 
-      // Pass 3: Mái bán trong suốt (depthMask OFF để thấy rõ bên trong xưởng)
+      // Pass 4: Kính hông & Mái tôn bán trong suốt
       gl.depthMask(false);
-      drawBuf(bim3D.buffers.trans, gl.TRIANGLES, bim3D.counts.trans, true);
+      drawBuf(bim3D.buffers.bldTrans, gl.TRIANGLES, bim3D.counts.bldTrans, true, clipVal, 0);
       gl.depthMask(true);
 
-      // Vẽ chấm định vị khi di chuột vào khối 3D + nhãn gọn nếu người dùng bật nút "Nhãn"
+      // Pass 5: Chấm định vị Hover + Nhãn tùy chọn trên HUD 2D
       const ctx = bim3D.hudCtx;
       ctx.clearRect(0, 0, pw, ph);
       if (bim3D.hoveredBox && !bim3D.drag.active) {
-        const hp = project3DToScreen(mvp, bim3D.hoveredBox.center[0], bim3D.hoveredBox.center[1], bim3D.hoveredBox.center[2], rect.width, rect.height);
+        const cx = bim3D.hoveredBox.ma === "H" ? bim3D.hoveredBox.center[0] + bim3D.craneCurrentX : bim3D.hoveredBox.center[0];
+        const hp = project3DToScreen(mvp, cx, bim3D.hoveredBox.center[1], bim3D.hoveredBox.center[2], rect.width, rect.height);
         if (hp) {
           ctx.save();
           ctx.scale(dpr, dpr);
           ctx.beginPath();
-          ctx.arc(hp.x, hp.y, 6, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+          ctx.arc(hp.x, hp.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(37, 99, 235, 0.28)";
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(hp.x, hp.y, 3.2, 0, Math.PI * 2);
+          ctx.arc(hp.x, hp.y, 3.4, 0, Math.PI * 2);
           ctx.fillStyle = "#2563eb";
           ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.6;
           ctx.fill();
           ctx.stroke();
           ctx.restore();
         }
       }
+
       if (bim3D.showLabels) {
         ctx.save();
         ctx.scale(dpr, dpr);
         ctx.font = "600 11px Inter, Segoe UI, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-
-        // Sắp xếp ưu tiên huy hiệu nghiệm thu trước và tự đẩy nhãn nếu bị chồng lấn ở bất kỳ góc xoay 360° nào
-        const ordered = [...bim3D.labels3D].sort((a, b) => (b.isBadge ? 1 : 0) - (a.isBadge ? 1 : 0));
         const placed = [];
 
-        for (const lb of ordered) {
-          const p = project3DToScreen(mvp, lb.pos[0], lb.pos[1], lb.pos[2], rect.width, rect.height);
-          if (!p || p.x < 36 || p.x > rect.width - 36 || p.y < 64 || p.y > rect.height - 42) continue;
+        for (const lb of bim3D.labels3D) {
+          const lx = lb.isCrane ? bim3D.craneCurrentX : lb.pos[0];
+          const p = project3DToScreen(mvp, lx, lb.pos[1], lb.pos[2], rect.width, rect.height);
+          if (!p || p.x < 36 || p.x > rect.width - 36 || p.y < 54 || p.y > rect.height - 54) continue;
 
-          const padX = lb.isBadge ? 11 : 8;
-          const hBox = lb.isBadge ? 24 : 20;
-          const tw = ctx.measureText(lb.text).width + padX * 2;
+          const hBox = 20;
+          const tw = ctx.measureText(lb.text).width + 16;
           let rx = Math.max(10, Math.min(rect.width - tw - 10, p.x - tw / 2));
           let ry = p.y - hBox / 2;
 
-          // Chống chồng nhãn tự động theo trục dọc
           const overlaps = (x, y) => placed.some(r => x < r.x + r.w + 4 && x + tw + 4 > r.x && y < r.y + r.h + 3 && y + hBox + 3 > r.y);
           if (overlaps(rx, ry)) {
-            const shifts = [-(hBox + 5), (hBox + 5), -(hBox + 5) * 2, (hBox + 5) * 2];
-            for (const dy of shifts) {
-              if (!overlaps(rx, ry + dy) && ry + dy >= 58 && ry + dy + hBox <= rect.height - 38) {
-                ry += dy;
-                break;
-              }
+            for (const dy of [-(hBox + 5), (hBox + 5), -(hBox + 5) * 2]) {
+              if (!overlaps(rx, ry + dy)) { ry += dy; break; }
             }
           }
           placed.push({ x: rx, y: ry, w: tw, h: hBox });
 
           ctx.beginPath();
-          if (ctx.roundRect) ctx.roundRect(rx, ry, tw, hBox, hBox / 2);
+          if (ctx.roundRect) ctx.roundRect(rx, ry, tw, hBox, 10);
           else ctx.rect(rx, ry, tw, hBox);
-          ctx.fillStyle = lb.isBadge ? lb.color : "rgba(255, 255, 255, 0.90)";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
           ctx.fill();
-          ctx.strokeStyle = lb.isBadge ? "rgba(255,255,255,0.5)" : "rgba(148, 163, 184, 0.65)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.65)";
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.fillStyle = lb.isBadge ? "#ffffff" : lb.color;
+          ctx.fillStyle = lb.color;
           ctx.fillText(lb.text, rx + tw / 2, ry + hBox / 2 + 0.5);
         }
         ctx.restore();
       }
 
-      if (bim3D.autoRotate || timerBim) {
+      if (bim3D.autoRotate || (bim3D.craneMoving && bim3D.counts.craneOpaque > 0) || timerBim) {
         bim3D.rafId = requestAnimationFrame(renderKhungHinhBIM3D);
       } else {
         bim3D.rafId = null;
@@ -2941,7 +3278,10 @@
       let bestRoof = null, bestRoofT = Infinity;
 
       for (const b of bim3D.pickBoxes) {
-        const t = rayHitAABB(pNear, rd, b.min, b.max);
+        const ox = b.ma === "H" ? bim3D.craneCurrentX : 0;
+        const minB = [b.min[0] + ox, b.min[1], b.min[2]];
+        const maxB = [b.max[0] + ox, b.max[1], b.max[2]];
+        const t = rayHitAABB(pNear, rd, minB, maxB);
         if (t === null) continue;
         if (b.laMaiMo && bim3D.roofTransparent) {
           if (t < bestRoofT) { bestRoofT = t; bestRoof = b; }
@@ -2959,7 +3299,8 @@
         return;
       }
       const cv = ketQuaGanNhat.mapCV.get(box.ma);
-      const st = trangThaiHangMuc(cv, ngayBimHienTai);
+      const ngayDung = bim3D.viewMode === "realistic" ? ketQuaGanNhat.T : ngayBimHienTai;
+      const st = trangThaiHangMuc(cv, ngayDung);
       const stText = st.trangThai === "xong"
         ? `<span style="color:#34d399;font-weight:700">✔ Đã hoàn thành</span>`
         : (st.trangThai === "dang"
@@ -2986,7 +3327,7 @@
       stage.addEventListener("contextmenu", e => e.preventDefault());
 
       stage.addEventListener("pointerdown", e => {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("button, input, label, .bim-pill-bar, .bim-mode-group")) return;
         bim3D.drag.active = true;
         bim3D.drag.mode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
         bim3D.drag.lx = e.clientX;
@@ -2998,7 +3339,7 @@
 
       stage.addEventListener("pointermove", e => {
         if (!bim3D.drag.active) {
-          if (e.target.closest("button") || e.target.closest(".bim-title-pill")) {
+          if (e.target.closest("button, input, label, .bim-pill-bar, .bim-mode-group, .bim-status-chip")) {
             if (bim3D.hoveredBox) {
               bim3D.hoveredBox = null;
               document.getElementById("svgTooltip").style.display = "none";
@@ -3022,13 +3363,12 @@
           bim3D.cam.yaw -= dx * 0.0085;
           bim3D.cam.pitch = Math.max(0.05, Math.min(1.52, bim3D.cam.pitch + dy * 0.0075));
         } else {
-          // Pan camera theo mặt phẳng ngang
           const scale = bim3D.cam.dist * 0.0016;
           const cy = Math.cos(bim3D.cam.yaw), sy = Math.sin(bim3D.cam.yaw);
           bim3D.cam.tx -= (dx * cy + dy * sy * 0.6) * scale;
           bim3D.cam.tz += (dx * sy - dy * cy * 0.6) * scale;
-          bim3D.cam.tx = Math.max(-24, Math.min(24, bim3D.cam.tx));
-          bim3D.cam.tz = Math.max(-18, Math.min(18, bim3D.cam.tz));
+          bim3D.cam.tx = Math.max(-28, Math.min(28, bim3D.cam.tx));
+          bim3D.cam.tz = Math.max(-24, Math.min(24, bim3D.cam.tz));
         }
         yeuCauVeBIM3D();
       });
@@ -3048,11 +3388,10 @@
       stage.addEventListener("wheel", e => {
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.09 : 0.91;
-        bim3D.cam.dist = Math.max(10, Math.min(105, bim3D.cam.dist * factor));
+        bim3D.cam.dist = Math.max(10, Math.min(115, bim3D.cam.dist * factor));
         yeuCauVeBIM3D();
       }, { passive: false });
 
-      // Hỗ trợ chụm 2 ngón zoom trên màn hình cảm ứng
       stage.addEventListener("touchstart", e => {
         if (e.touches.length === 2) {
           bim3D.drag.active = false;
@@ -3070,33 +3409,45 @@
             e.touches[0].clientY - e.touches[1].clientY
           );
           const ratio = bim3D.drag.pinchDist / (d || 1);
-          bim3D.cam.dist = Math.max(10, Math.min(105, bim3D.cam.dist * ratio));
+          bim3D.cam.dist = Math.max(10, Math.min(115, bim3D.cam.dist * ratio));
           bim3D.drag.pinchDist = d;
           yeuCauVeBIM3D();
         }
       }, { passive: true });
 
       stage.addEventListener("dblclick", e => {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("button, input, label, .bim-pill-bar")) return;
         datGocNhinBim("iso");
       });
     }
 
+    // ---- Các nút điều khiển 3D (Chế độ, Góc nhìn, Mặt cắt X, Giờ, Cầu trục) ----
     function datGocNhinBim(preset) {
       const presets = {
-        iso:   { yaw: 0.66, pitch: 0.44, dist: 54, tx: 0, ty: 3.4, tz: 0 },
-        top:   { yaw: 0.0,  pitch: 1.50, dist: 60, tx: 0, ty: 2.0, tz: 0 },
-        front: { yaw: 0.0,  pitch: 0.14, dist: 48, tx: 0, ty: 4.5, tz: 0 },
-        side:  { yaw: 1.57, pitch: 0.16, dist: 56, tx: 0, ty: 4.5, tz: 0 },
-        in:    { yaw: 1.48, pitch: 0.08, dist: 20, tx: 2, ty: 3.2, tz: 0 }
+        iso:   { yaw: 0.96, pitch: 0.56, dist: 50, tx: 1.5, ty: 3.0, tz: 2.0 },
+        top:   { yaw: 0.0,  pitch: 1.50, dist: 64, tx: 0,   ty: 2.0, tz: 0 },
+        front: { yaw: 1.57, pitch: 0.16, dist: 44, tx: 4.0, ty: 4.5, tz: 0 },
+        side:  { yaw: 0.0,  pitch: 0.22, dist: 54, tx: 0,   ty: 4.5, tz: 0 },
+        in:    { yaw: 1.52, pitch: 0.08, dist: 19, tx: 2,   ty: 3.2, tz: 0 }
       };
-      const p = presets[preset] || presets.iso;
-      Object.assign(bim3D.cam, p);
+      Object.assign(bim3D.cam, presets[preset] || presets.iso);
+      yeuCauVeBIM3D();
+    }
+
+    function doiCheDoHienThiBim(mode) {
+      bim3D.viewMode = mode;
+      document.getElementById("btnModeReal")?.classList.toggle("active", mode === "realistic");
+      document.getElementById("btnMode4D")?.classList.toggle("active", mode === "4d");
+      if (mode === "realistic" && ketQuaGanNhat?.hopLe) {
+        dungBim4D();
+      }
+      capNhatHinhHocBIM3D(ketQuaGanNhat, ngayBimHienTai);
+      capNhatGanttDockBIM(ketQuaGanNhat);
       yeuCauVeBIM3D();
     }
 
     function zoomBim3D(factor) {
-      bim3D.cam.dist = Math.max(10, Math.min(105, bim3D.cam.dist * factor));
+      bim3D.cam.dist = Math.max(10, Math.min(115, bim3D.cam.dist * factor));
       yeuCauVeBIM3D();
     }
 
@@ -3106,20 +3457,30 @@
       yeuCauVeBIM3D();
     }
 
-    function doiCheDoMai3D() {
-      bim3D.roofTransparent = !bim3D.roofTransparent;
-      const btn = document.getElementById("btnRoofMode");
-      if (btn) {
-        btn.classList.toggle("active", bim3D.roofTransparent);
-        btn.textContent = bim3D.roofTransparent ? "Mái trong suốt" : "Mái đặc";
-      }
+    function capNhatTuyChonBim() {
+      bim3D.showShell = document.getElementById("chkShell")?.checked ?? true;
+      bim3D.roofTransparent = document.getElementById("chkRoofOpen")?.checked ?? true;
+      bim3D.showUnderground = document.getElementById("chkUnderground")?.checked ?? true;
+      bim3D.showLabels = document.getElementById("chkLabelsSensors")?.checked ?? false;
+      bim3D.craneMoving = document.getElementById("chkCraneRun")?.checked ?? true;
       capNhatHinhHocBIM3D(ketQuaGanNhat, ngayBimHienTai);
       yeuCauVeBIM3D();
     }
 
-    function doiHienNhan3D() {
-      bim3D.showLabels = !bim3D.showLabels;
-      document.getElementById("btnLabels3D")?.classList.toggle("active", bim3D.showLabels);
+    function capNhatMatCatX(val) {
+      bim3D.clipX = parseFloat(val);
+      const lb = document.getElementById("lblClipX");
+      if (lb) lb.textContent = bim3D.clipX >= 19.5 ? "tắt" : `${bim3D.clipX.toFixed(0)} m`;
+      yeuCauVeBIM3D();
+    }
+
+    function capNhatGioNang(val) {
+      bim3D.sunHour = parseFloat(val);
+      const hh = Math.floor(bim3D.sunHour);
+      const mm = Math.round((bim3D.sunHour - hh) * 60);
+      const lb = document.getElementById("lblSunHour");
+      if (lb) lb.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      capNhatHinhHocBIM3D(ketQuaGanNhat, ngayBimHienTai);
       yeuCauVeBIM3D();
     }
 
@@ -3132,144 +3493,151 @@
       bim3D.gl = null;
     }
 
-    function capNhatBangBenPhaiBIM(kq) {
-      const pctTong = kq.T > 0 ? Math.round((ngayBimHienTai / kq.T) * 100) : 100;
-      const soXong = kq.ketQua.filter(cv => ngayBimHienTai >= cv.EF).length;
-      const dangLam = kq.ketQua.filter(cv => ngayBimHienTai >= cv.ES && ngayBimHienTai < cv.EF);
+    // ---- Cập nhật thanh Mini-Gantt 4D đồng bộ đặt ngay dưới khung 3D ----
+    function capNhatGanttDockBIM(kq) {
+      if (!kq || !kq.hopLe) return;
+      const ngayHien = bim3D.viewMode === "realistic" ? kq.T : ngayBimHienTai;
+      const pctTong = kq.T > 0 ? Math.round((ngayHien / kq.T) * 100) : 100;
+      const soXong = kq.ketQua.filter(cv => ngayHien >= cv.EF).length;
+      const dangLam = kq.ketQua.filter(cv => ngayHien >= cv.ES && ngayHien < cv.EF);
 
-      const titleSub = document.getElementById("bimTitleSub");
-      if (titleSub) {
-        const kCv = kq.mapCV.get("K");
-        const kSt = trangThaiHangMuc(kCv, ngayBimHienTai);
-        const kTag = kSt.trangThai === "xong"
-          ? ' · <span style="color:#34d399;font-weight:700">✔ Đã nghiệm thu</span>'
-          : (kSt.trangThai === "dang" ? ' · <span style="color:#fca5a5;font-weight:700">⚡ Đang chạy thử</span>' : "");
-        titleSub.innerHTML = `Ngày ${ngayBimHienTai} / ${kq.T} (${tinhNgayXong(kq.ngayKhoiCong, ngayBimHienTai)}) · ${soXong}/${kq.ketQua.length} xong${kTag}`;
+      const chip = document.getElementById("bimStatusChip");
+      if (chip) {
+        const kSt = trangThaiHangMuc(kq.mapCV.get("K"), ngayHien);
+        const kTag = kSt.trangThai === "xong" ? " · ✔ Đã nghiệm thu" : (dangLam.length ? ` · Đang làm: ${dangLam.map(c => c.ma).join(", ")}` : "");
+        chip.textContent = `Ngày ${ngayHien} / ${kq.T} (${tinhNgayXong(kq.ngayKhoiCong, ngayHien)}) · ${soXong}/${kq.ketQua.length} xong${kTag}`;
       }
 
       const slider = document.getElementById("sliderBim");
-      if (slider) {
-        slider.max = kq.T;
-        slider.value = ngayBimHienTai;
-      }
+      if (slider) { slider.max = kq.T; slider.value = ngayHien; }
       const slLabel = document.getElementById("bimSliderDate");
-      if (slLabel) slLabel.textContent = `Ngày ${ngayBimHienTai} / ${kq.T} (${tinhNgayXong(kq.ngayKhoiCong, ngayBimHienTai)})`;
-      const slPct = document.getElementById("bimSliderPct");
-      if (slPct) slPct.textContent = `${pctTong}% thời gian`;
-
+      if (slLabel) slLabel.textContent = `Ngày ${ngayHien} / ${kq.T} (${pctTong}%)`;
       const btnPlay = document.getElementById("btnPlayBim");
-      if (btnPlay) btnPlay.textContent = timerBim ? "⏸ Tạm dừng" : "▶ Phát 4D";
+      if (btnPlay) btnPlay.textContent = timerBim ? "⏸ Dừng" : "▶ Phát 4D";
       const btnSpeed = document.getElementById("btnSpeedBim");
       if (btnSpeed) btnSpeed.textContent = `${tocDoBim}×`;
       const btnEnd = document.getElementById("btnEndBim");
       if (btnEnd) btnEnd.textContent = `⏭ ${kq.T}`;
 
-      const soXongEl = document.getElementById("bimDoneCount");
-      if (soXongEl) soXongEl.textContent = `${soXong} / ${kq.ketQua.length} hạng mục xong`;
-      const progEl = document.getElementById("bimProgFill");
-      if (progEl) progEl.style.width = `${pctTong}%`;
-      const activeEl = document.getElementById("bimActiveNow");
-      if (activeEl) activeEl.textContent = dangLam.length ? dangLam.map(c => c.ma).join(", ") : (ngayBimHienTai >= kq.T ? "Đã bàn giao" : "Chuẩn bị");
-
-      const listEl = document.getElementById("bimTaskList");
-      if (listEl) {
-        listEl.innerHTML = kq.ketQua.map(cv => {
-          const st = trangThaiHangMuc(cv, ngayBimHienTai);
-          const cls = st.trangThai === "xong"
-            ? "done"
-            : (st.trangThai === "dang" ? (cv.laGang ? "active-gang" : "active-norm") : "");
-          const tag = st.trangThai === "xong"
-            ? `<span style="color:#059669;font-weight:700">✔ Xong</span>`
-            : (st.trangThai === "dang"
-                ? `<span style="color:${cv.laGang ? '#dc2626' : '#2563eb'};font-weight:700">${st.pct}%</span>`
-                : `<span style="color:#94a3b8">Chờ (${cv.ES}d)</span>`);
-          const barColor = st.trangThai === "xong" ? "#059669" : (cv.laGang ? "#dc2626" : "#2563eb");
-
+      const rowsEl = document.getElementById("bimMiniGanttRows");
+      if (rowsEl) {
+        const headLeft = kq.T > 0 ? (ngayHien / kq.T) * 100 : 0;
+        rowsEl.innerHTML = kq.ketQua.map(cv => {
+          const st = trangThaiHangMuc(cv, ngayHien);
+          const leftPct = kq.T > 0 ? (cv.ES / kq.T) * 100 : 0;
+          const widthPct = kq.T > 0 ? Math.max(1.2, (cv.t / kq.T) * 100) : 100;
+          const clsBar = (cv.laGang ? "gang" : "norm") + (st.trangThai === "chua" ? " upcoming" : "");
+          const stText = st.trangThai === "xong" ? "✔" : (st.trangThai === "dang" ? `${st.pct}%` : `${cv.ES}d`);
           return `
-            <div class="bim-task-item ${cls}" onclick="nhayDenNgayBim(${cv.ES})" title="Nhấp để nhảy tới ngày bắt đầu ${cv.ma} (ES=${cv.ES})">
-              <div class="bim-task-row">
-                <strong>${escapeHtml(cv.ma)} · ${escapeHtml(cv.tenNgan || rutGonTen(cv.ten, 22))} ${cv.laGang ? '<span style="color:#dc2626">★</span>' : ''}</strong>
-                ${tag}
+            <div class="bim-gantt-row" data-es="${cv.ES}" title="${escapeHtml(cv.ma)} · ${escapeHtml(cv.ten)} | Ngày ${cv.ES}→${cv.EF} (${cv.t}d)">
+              <div class="bim-gantt-name ${cv.laGang ? 'gang' : ''}">${escapeHtml(cv.ma)} · ${escapeHtml(cv.tenNgan || rutGonTen(cv.ten, 20))}</div>
+              <div class="bim-gantt-track">
+                <div class="bim-gantt-fill ${clsBar}" style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%"></div>
+                <div class="bim-gantt-playhead" style="left:${headLeft.toFixed(2)}%"></div>
               </div>
-              <div class="bim-task-row" style="font-size:0.75rem;color:#64748b;margin-top:2px">
-                <span>Ngày ${cv.ES} → ${cv.EF} (${cv.t}d)</span>
-                <span>${dinhDangNgay(cv.ngayBD, true)} – ${dinhDangNgay(cv.ngayKT, true)}</span>
-              </div>
-              <div class="bim-mini-bar"><div style="width:${st.pct}%;background:${barColor}"></div></div>
+              <div class="bim-gantt-status" style="color:${st.trangThai === 'xong' ? '#059669' : (st.trangThai === 'dang' ? '#dc2626' : '#94a3b8')}">${stText}</div>
             </div>
           `;
         }).join("");
       }
     }
 
+    function ganKeoMiniGantt(wrap) {
+      let dragging = false;
+      const scrub = e => {
+        if (!ketQuaGanNhat?.hopLe) return;
+        const firstTrack = wrap.querySelector(".bim-gantt-track");
+        if (!firstTrack) return;
+        const rect = firstTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (bim3D.viewMode !== "4d") {
+          bim3D.viewMode = "4d";
+          document.getElementById("btnModeReal")?.classList.remove("active");
+          document.getElementById("btnMode4D")?.classList.add("active");
+        }
+        dungBim4D();
+        capNhatNgayBim(Math.round(ratio * ketQuaGanNhat.T));
+      };
+      wrap.addEventListener("pointerdown", e => { dragging = true; scrub(e); wrap.setPointerCapture?.(e.pointerId); });
+      wrap.addEventListener("pointermove", e => { if (dragging) scrub(e); });
+      wrap.addEventListener("pointerup", () => { dragging = false; });
+      wrap.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
     function veMoPhongBIM4D(kq) {
       if (ngayBimHienTai > kq.T) ngayBimHienTai = kq.T;
 
-      // Chỉ dựng DOM & WebGL một lần khi mở tab BIM để giữ camera mượt 60FPS
       if (!bim3D.mounted || !document.getElementById("bimCanvas3D")) {
         document.getElementById("khungSoDo").innerHTML = `
-          <div class="bim-layout">
-            <div>
-              <div class="bim-stage" id="bimStage">
-                <canvas id="bimCanvas3D" class="bim-canvas-3d"></canvas>
-                <canvas id="bimCanvasHud" class="bim-canvas-hud"></canvas>
+          <div class="bim-showcase">
+            <div class="bim-stage" id="bimStage">
+              <canvas id="bimCanvas3D" class="bim-canvas-3d"></canvas>
+              <canvas id="bimCanvasHud" class="bim-canvas-hud"></canvas>
 
-                <div class="bim-overlay-top">
-                  <div class="bim-title-pill">
-                    <strong>BIM 4D 3D · Nhà xưởng 24 × 36 m (H = 9 m)</strong>
-                    <span id="bimTitleSub">Ngày 0 / ${kq.T}</span>
+              <!-- Thanh chế độ góc trên (Thực tế / 4D Tiến độ) & Góc nhìn nhanh -->
+              <div class="bim-overlay-top no-print">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div class="bim-mode-group">
+                    <button type="button" class="bim-mode-btn ${bim3D.viewMode === 'realistic' ? 'active' : ''}" id="btnModeReal" onclick="doiCheDoHienThiBim('realistic')">Thực tế</button>
+                    <button type="button" class="bim-mode-btn ${bim3D.viewMode === '4d' ? 'active' : ''}" id="btnMode4D" onclick="doiCheDoHienThiBim('4d')">4D Tiến độ</button>
                   </div>
-                  <div class="bim-cam-toolbar no-print">
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('iso')">Phối cảnh</button>
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('top')">Mặt bằng</button>
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('front')">Mặt đứng</button>
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('side')">Bên hông</button>
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('in')">Nội thất</button>
-                    <button type="button" class="bim-cam-btn ${bim3D.autoRotate ? 'active' : ''}" id="btnAutoSpin" onclick="batTatTuXoay3D()">↻ Xoay 360°</button>
-                    <button type="button" class="bim-cam-btn ${bim3D.roofTransparent ? 'active' : ''}" id="btnRoofMode" onclick="doiCheDoMai3D()">${bim3D.roofTransparent ? 'Mái trong suốt' : 'Mái đặc'}</button>
-                    <button type="button" class="bim-cam-btn ${bim3D.showLabels ? 'active' : ''}" id="btnLabels3D" onclick="doiHienNhan3D()">Nhãn</button>
-                  </div>
+                  <div class="bim-status-chip" id="bimStatusChip">Ngày ${kq.T} / ${kq.T}</div>
                 </div>
-
-                <div class="bim-overlay-bottom no-print">
-                  <span class="bim-hint-pill">Di chuột vào khối: Xem thông tin · Kéo trái: Xoay 360° · Cuộn: Phóng to · Chuột phải/Shift: Di chuyển</span>
-                  <div class="bim-zoom-stack">
-                    <button type="button" class="bim-cam-btn" onclick="zoomBim3D(0.82)" title="Phóng to">+</button>
-                    <button type="button" class="bim-cam-btn" onclick="zoomBim3D(1.22)" title="Thu nhỏ">−</button>
-                    <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('iso')" title="Đặt lại góc nhìn">↺</button>
-                  </div>
+                <div class="bim-cam-toolbar">
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('iso')">Phối cảnh</button>
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('top')">Mặt bằng</button>
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('front')">Mặt tiền</button>
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('side')">Bên hông</button>
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('in')">Nội thất</button>
+                  <button type="button" class="bim-cam-btn ${bim3D.autoRotate ? 'active' : ''}" id="btnAutoSpin" onclick="batTatTuXoay3D()">↻ 360°</button>
+                  <button type="button" class="bim-cam-btn" onclick="zoomBim3D(0.82)" title="Phóng to">+</button>
+                  <button type="button" class="bim-cam-btn" onclick="zoomBim3D(1.22)" title="Thu nhỏ">−</button>
+                  <button type="button" class="bim-cam-btn" onclick="datGocNhinBim('iso')" title="Đặt lại góc nhìn">↺</button>
                 </div>
               </div>
 
-              <div class="bim-controls-bar no-print">
-                <button class="btn-primary btn-sm" id="btnPlayBim" onclick="batTatBim4D()">▶ Phát 4D</button>
-                <button class="btn-secondary btn-sm" onclick="nhayDenNgayBim(0)">⏮ 0</button>
-                <button class="btn-secondary btn-sm" id="btnEndBim" onclick="nhayDenNgayBim(${kq.T})">⏭ ${kq.T}</button>
-                <div class="bim-slider-wrap">
-                  <div class="bim-slider-head">
-                    <span id="bimSliderDate">Ngày 0 / ${kq.T}</span>
-                    <span id="bimSliderPct">0% thời gian</span>
-                  </div>
-                  <input type="range" id="sliderBim" min="0" max="${kq.T}" value="${ngayBimHienTai}" oninput="capNhatNgayBim(this.value)">
+              <!-- Dải điều khiển kính mờ dưới đáy khung 3D (Tường & Mái, Phần ngầm, Nhãn & cảm biến, Cầu trục chạy, Mặt cắt X, Giờ) -->
+              <div class="bim-glass-ribbon no-print">
+                <div class="bim-pill-bar">
+                  <label class="bim-chk"><input type="checkbox" id="chkShell" ${bim3D.showShell ? 'checked' : ''} onchange="capNhatTuyChonBim()"> Tường &amp; Mái</label>
+                  <label class="bim-chk"><input type="checkbox" id="chkRoofOpen" ${bim3D.roofTransparent ? 'checked' : ''} onchange="capNhatTuyChonBim()"> Mái trong suốt</label>
+                  <label class="bim-chk"><input type="checkbox" id="chkUnderground" ${bim3D.showUnderground ? 'checked' : ''} onchange="capNhatTuyChonBim()"> Phần ngầm</label>
+                  <label class="bim-chk"><input type="checkbox" id="chkLabelsSensors" ${bim3D.showLabels ? 'checked' : ''} onchange="capNhatTuyChonBim()"> Nhãn &amp; cảm biến</label>
+                  <label class="bim-chk"><input type="checkbox" id="chkCraneRun" ${bim3D.craneMoving ? 'checked' : ''} onchange="capNhatTuyChonBim()"> Cầu trục chạy</label>
                 </div>
-                <button class="btn-secondary btn-sm" id="btnSpeedBim" onclick="doiTocDoBim()" title="Đổi tốc độ mô phỏng">${tocDoBim}×</button>
+                <div class="bim-pill-bar">
+                  <span class="bim-inline-slider">
+                    <span>Mặt cắt X</span>
+                    <input type="range" id="rngClipX" min="-18" max="20" step="0.5" value="${bim3D.clipX}" oninput="capNhatMatCatX(this.value)">
+                    <span class="bim-inline-val" id="lblClipX">${bim3D.clipX >= 19.5 ? 'tắt' : bim3D.clipX + ' m'}</span>
+                  </span>
+                  <span style="color:#cbd5e1">|</span>
+                  <span class="bim-inline-slider">
+                    <span>Giờ</span>
+                    <input type="range" id="rngSunHour" min="6" max="18" step="0.25" value="${bim3D.sunHour}" oninput="capNhatGioNang(this.value)">
+                    <span class="bim-inline-val" id="lblSunHour">10:30</span>
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div class="bim-panel">
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:6px">
-                  <span>Tiến độ 4D tổng thể</span>
-                  <span style="color:#059669" id="bimDoneCount">0 / ${kq.ketQua.length} hạng mục xong</span>
+            <!-- Thanh Tiến độ 4D Mini-Gantt đồng bộ đặt ngay dưới khung 3D -->
+            <div class="bim-gantt-dock">
+              <div class="bim-gantt-bar-head no-print">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <button class="btn-primary btn-sm" id="btnPlayBim" onclick="batTatBim4D()">▶ Phát 4D</button>
+                  <button class="btn-secondary btn-sm" onclick="nhayDenNgayBim(0)">⏮ 0</button>
+                  <button class="btn-secondary btn-sm" id="btnEndBim" onclick="nhayDenNgayBim(${kq.T})">⏭ ${kq.T}</button>
+                  <button class="btn-secondary btn-sm" id="btnSpeedBim" onclick="doiTocDoBim()" title="Tốc độ mô phỏng">${tocDoBim}×</button>
                 </div>
-                <div class="bim-progress-bar">
-                  <div class="bim-progress-fill" id="bimProgFill" style="width:0%"></div>
-                </div>
-                <div style="font-size:0.78rem;color:#64748b;margin-top:6px">
-                  Đang thi công: <strong style="color:#0f172a" id="bimActiveNow">Chuẩn bị</strong>
+                <div class="bim-slider-wrap">
+                  <input type="range" id="sliderBim" min="0" max="${kq.T}" value="${bim3D.viewMode === 'realistic' ? kq.T : ngayBimHienTai}" oninput="keoThanhNgayBim(this.value)">
+                  <span id="bimSliderDate" style="font-size:0.79rem;font-weight:700;color:#0f172a;white-space:nowrap;font-variant-numeric:tabular-nums">Ngày ${kq.T} / ${kq.T}</span>
                 </div>
               </div>
-              <div class="bim-task-list" id="bimTaskList"></div>
+              <div class="bim-gantt-canvas-wrap" id="bimMiniGanttWrap">
+                <div id="bimMiniGanttRows"></div>
+              </div>
             </div>
           </div>
         `;
@@ -3287,24 +3655,37 @@
         bim3D.gl = init.gl;
         bim3D.program = init.program;
         bim3D.loc = init.loc;
+        bim3D.texProg = init.texProg;
+        bim3D.texLoc = init.texLoc;
+        bim3D.signTex = init.signTex;
+        bim3D.signBuf = init.signBuf;
         bim3D.buffers = init.buffers;
         bim3D.canvas = canvas;
         bim3D.hudCanvas = hud;
         bim3D.hudCtx = hud.getContext("2d");
         bim3D.mounted = true;
         ganDieuKhien3D(stage);
+        ganKeoMiniGantt(document.getElementById("bimMiniGanttWrap"));
 
         document.getElementById("chuThichSoDo").innerHTML = `
-          <span class="legend-item"><i class="swatch" style="background:#ef4444"></i> Đang thi công (GĂNG)</span>
-          <span class="legend-item"><i class="swatch" style="background:#3b82f6"></i> Đang thi công (Thường)</span>
-          <span class="legend-item"><i class="swatch" style="background:#059669"></i> Đã hoàn thành / Cảm biến IoT</span>
-          <span class="legend-item">Khối 3D đầy đủ 6 mặt có đổ bóng WebGL · Nhấp vào công việc bên phải để tua tới ngày bắt đầu (ES).</span>
+          <span class="legend-item"><i class="swatch" style="background:#ef4444"></i> Đường găng / Đang thi công (GĂNG)</span>
+          <span class="legend-item"><i class="swatch" style="background:#94a3b8"></i> Công việc dự trữ (TF &gt; 0)</span>
+          <span class="legend-item">Kéo trực tiếp trên thanh <strong>Mini-Gantt</strong> để tua ngày 4D · Di chuột lên khối 3D để xem thông số · Kéo chuột trái xoay 360°, cuộn phóng to.</span>
         `;
       }
 
-      capNhatBangBenPhaiBIM(kq);
+      capNhatGanttDockBIM(kq);
       capNhatHinhHocBIM3D(kq, ngayBimHienTai);
       yeuCauVeBIM3D();
+    }
+
+    function keoThanhNgayBim(val) {
+      if (bim3D.viewMode !== "4d") {
+        bim3D.viewMode = "4d";
+        document.getElementById("btnModeReal")?.classList.remove("active");
+        document.getElementById("btnMode4D")?.classList.add("active");
+      }
+      capNhatNgayBim(val);
     }
 
     function capNhatNgayBim(val) {
@@ -3316,6 +3697,11 @@
 
     function nhayDenNgayBim(ngay) {
       dungBim4D();
+      if (bim3D.viewMode !== "4d") {
+        bim3D.viewMode = "4d";
+        document.getElementById("btnModeReal")?.classList.remove("active");
+        document.getElementById("btnMode4D")?.classList.add("active");
+      }
       capNhatNgayBim(ngay);
     }
 
@@ -3326,7 +3712,7 @@
         dungBim4D();
         batTatBim4D();
       } else if (cheDoSoDo === "bim" && ketQuaGanNhat?.hopLe) {
-        capNhatBangBenPhaiBIM(ketQuaGanNhat);
+        capNhatGanttDockBIM(ketQuaGanNhat);
       }
     }
 
@@ -3341,9 +3727,12 @@
       if (!ketQuaGanNhat || !ketQuaGanNhat.hopLe) return;
       if (timerBim) {
         dungBim4D();
-        capNhatBangBenPhaiBIM(ketQuaGanNhat);
+        capNhatGanttDockBIM(ketQuaGanNhat);
         return;
       }
+      bim3D.viewMode = "4d";
+      document.getElementById("btnModeReal")?.classList.remove("active");
+      document.getElementById("btnMode4D")?.classList.add("active");
       if (ngayBimHienTai >= ketQuaGanNhat.T) ngayBimHienTai = 0;
       const ms = Math.round(220 / tocDoBim);
       timerBim = setInterval(() => {
